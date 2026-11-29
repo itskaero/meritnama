@@ -16,6 +16,12 @@
  *               Read-only Firestore REST document with admin-edited hero subhead and
  *               snapshot figures (edited in admin.html → Homepage). Empty disables.
  *
+ * statusUrl    The new site's public status (GET, JSON), read by the status band every 30 s.
+ *               It answers this page only when the server's PUBLIC_SITE_ORIGIN is this site.
+ * statusHistoryUrl
+ *               status.json on the status-data branch, written every 10 minutes by
+ *               .github/workflows/status.yml: 90 days of checks and the incidents.
+ *
  * buildProgress 0–100. How much of the rebuild is done; drives the beam,
  *               the status card and the ring on index.html.
  * newSiteUrl    The new site's address, used by the "meritnama.online" links.
@@ -32,5 +38,7 @@ window.MERITNAMA_CONFIG = {
     "https://firestore.googleapis.com/v1/projects/mortality-review/databases/(default)/documents/notifications/homepage_content",
   contactEmail: "itskaero@gmail.com",
   buildProgress: 65,
-  newSiteUrl: "https://meritnama.online/"
+  newSiteUrl: "https://meritnama.online/",
+  statusUrl: "https://meritnama.online/api/status",
+  statusHistoryUrl: "https://raw.githubusercontent.com/itskaero/meritnama/status-data/status.json"
 };

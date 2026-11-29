@@ -1,0 +1,81 @@
+/* Status: the pill in the film's header, and the status band under the film.
+   Same ground, ink and violet as the page; green / amber / red only for the site's state. */
+:root { --red: #ff7a7a; --blue: #6f8cff; --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.status-pill { text-decoration: none; }
+.sdot { width: 8px; height: 8px; border-radius: 99px; flex: none; background: var(--ink-faint); }
+[data-state="up"] .sdot, .sdot.up { background: var(--green); box-shadow: 0 0 10px var(--green); }
+[data-state="partial"] .sdot, .sdot.partial { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+[data-state="down"] .sdot, .sdot.down { background: var(--red); box-shadow: 0 0 10px var(--red); }
+.live.down i { background: var(--red); box-shadow: 0 0 10px var(--red); }
+.live.partial i { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+
+.status-band .st-grid { margin-top: 36px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 960px) { .status-band .st-grid { grid-template-columns: 1fr; } }
+.st-col { display: grid; gap: 16px; min-width: 0; }
+
+/* Messages, after the upload dialogs: dark card, a coloured glow in the corner, an icon left. */
+.toast { position: relative; overflow: hidden; border-radius: 20px; border: 1px solid var(--line); background: #19191e; padding: 22px 24px 22px 68px; }
+.toast::after { content: ""; position: absolute; right: -80px; top: -110px; width: 420px; height: 260px; pointer-events: none; background: radial-gradient(closest-side, var(--glow, rgba(123,97,255,.6)), transparent); opacity: .5; }
+.toast > * { position: relative; z-index: 1; }
+.toast .t-ic { position: absolute; left: 24px; top: 24px; width: 26px; height: 26px; color: var(--tone, var(--violet-soft)); }
+.toast h3 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.toast p { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--ink-dim); max-width: 60ch; }
+.toast .t-row { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.toast[data-state="up"] { --glow: rgba(61,220,151,.55); --tone: var(--green); }
+.toast[data-state="partial"] { --glow: rgba(229,160,75,.55); --tone: var(--amber); }
+.toast[data-state="down"] { --glow: rgba(255,122,122,.6); --tone: var(--red); }
+.toast[data-state="checking"] { --glow: rgba(111,140,255,.5); --tone: var(--blue); }
+.toast.offer { --glow: rgba(123,97,255,.8); --tone: var(--violet-soft); }
+.chip { display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border-radius: 99px; font: 600 12px var(--mono); border: 1px solid rgba(243,238,229,.18); background: rgba(243,238,229,.04); color: var(--ink); }
+.chip.violet { border-color: rgba(155,135,255,.45); color: var(--violet-pale); background: rgba(123,97,255,.12); }
+.chip.green { border-color: rgba(61,220,151,.4); color: var(--green); background: rgba(61,220,151,.08); }
+.chip.red { border-color: rgba(255,122,122,.45); color: var(--red); background: rgba(255,122,122,.08); }
+.small-btn { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 12px; font-size: 14px; font-weight: 600; color: #fff; text-decoration: none; background: var(--violet); box-shadow: 0 8px 28px rgba(123,97,255,.35); }
+.small-btn.ghosty { background: rgba(243,238,229,.06); box-shadow: none; border: 1px solid rgba(243,238,229,.18); color: var(--ink); }
+.count { display: flex; gap: 6px; }
+.count span { display: grid; place-items: center; min-width: 52px; height: 48px; border-radius: 12px; background: rgba(243,238,229,.05); border: 1px solid var(--line); font: 600 17px/1.1 var(--mono); font-variant-numeric: tabular-nums; }
+.count small { display: block; font: 500 9.5px var(--mono); letter-spacing: .08em; color: var(--ink-faint); }
+
+/* The status card, after the server-status card: tiles, then 90 days of bars. */
+.st-card { position: relative; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, #17171c, #121216); padding: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+.st-card::before { content: ""; position: absolute; inset: 0; border-radius: 22px; pointer-events: none; background: radial-gradient(420px 160px at 85% -10%, var(--card-glow, rgba(61,220,151,.14)), transparent 70%); }
+.st-card[data-state="down"] { --card-glow: rgba(255,122,122,.18); }
+.st-card[data-state="partial"] { --card-glow: rgba(229,160,75,.16); }
+.st-card-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.st-card-h h3 { margin: 0; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 9px; }
+.st-card-h h3 svg { width: 18px; height: 18px; }
+.st-card-h small { font: 500 12px var(--mono); color: var(--ink-faint); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { min-width: 0; border-radius: 14px; border: 1px solid var(--line); background: rgba(243,238,229,.03); padding: 12px 13px; }
+.tile .k { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--ink-faint); }
+.tile .k svg { width: 14px; height: 14px; flex: none; }
+.tile .v { margin-top: 6px; display: flex; align-items: center; gap: 7px; font: 600 14px var(--mono); overflow-wrap: anywhere; }
+.tile .s { margin-top: 2px; font-size: 12px; color: var(--ink-faint); }
+.uptime { margin-top: 12px; border-radius: 14px; border: 1px solid var(--line); background: rgba(243,238,229,.03); padding: 13px; }
+.uptime-h { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-dim); }
+.uptime-h b { font: 600 13px var(--mono); color: var(--green); }
+.bars { margin-top: 10px; height: 32px; display: grid; grid-template-columns: repeat(90, 1fr); gap: 2px; }
+.bars i { border-radius: 2px; background: var(--green); opacity: .9; }
+.bars i.a { background: var(--amber); }
+.bars i.r { background: var(--red); }
+.bars i.n { background: rgba(243,238,229,.1); }
+.uptime-f { margin-top: 8px; display: flex; justify-content: space-between; font: 500 10.5px var(--mono); letter-spacing: .04em; color: var(--ink-faint); }
+
+/* Incidents, after the activity cards. */
+.st-panel { border-radius: 20px; border: 1px solid var(--line); background: var(--card); padding: 16px; }
+.st-panel-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+.st-panel-h h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.inc { border-radius: 14px; border: 1px solid var(--line); background: #1b1b21; padding: 12px 14px; display: grid; gap: 4px; }
+.inc + .inc { margin-top: 8px; }
+.inc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.inc b { font-size: 14px; }
+.inc .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 500 11.5px var(--mono); color: var(--ink-faint); }
+.st-empty { margin: 0; font-size: 14px; color: var(--ink-dim); }
+.st-foot { margin: 14px 0 0; font-size: 13px; color: var(--ink-faint); }
+@media (max-width: 520px) { .toast { padding: 20px 18px 20px 58px; } .toast .t-ic { left: 18px; } .count span { min-width: 46px; } }
+@media (max-width: 560px) {
+  header.top .actions { flex-wrap: nowrap; gap: 6px; }
+  .status-pill { padding: 0 13px; }
+  .status-pill span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}

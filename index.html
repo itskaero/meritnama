@@ -21,7 +21,8 @@
 <link rel="preload" as="image" href="assets/video/meritnama-showcase-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/status.css">
 <script src="site.config.js"></script>
 <style>
 /* The one landing: the showcase film first, then what the new site does, where the numbers come
@@ -162,6 +163,7 @@ footer p { margin: 18px 0 0; }
       <span>merit<b>NAMA</b></span>
     </a>
     <div class="actions">
+      <a class="ghost status-pill" id="st-pill" href="#status" data-state="checking"><i class="sdot"></i><span id="st-pill-text">Checking…</span></a>
       <button class="ghost" id="sound" type="button" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" opacity=".35"/></svg>
         <span id="sound-label">Sound on</span>
@@ -175,7 +177,7 @@ footer p { margin: 18px 0 0; }
 
   <div class="dock">
     <div class="intro">
-      <span class="live"><i></i> The new meritNAMA is live</span>
+      <span class="live" id="st-live"><i></i> The new meritNAMA is live</span>
       <h1>Know where <em>you stand.</em></h1>
       <p class="sub">Every merit list, your chances and where you'll train, for postgraduate inductions.</p>
     </div>
@@ -190,6 +192,55 @@ footer p { margin: 18px 0 0; }
 </div>
 
 <main>
+  <section class="band status-band" id="status" aria-labelledby="status-title">
+    <div class="wrap">
+      <span class="kicker">Status</span>
+      <h2 id="status-title">Is meritNAMA <em>up?</em></h2>
+      <p class="lead">This page lives on GitHub, so it loads even when meritNAMA's own server is down. It asks the site every 30 seconds, and GitHub checks it every 10 minutes for the history below.</p>
+      <div class="st-grid">
+        <div class="st-col">
+          <div class="toast" id="st-toast" data-state="checking" role="status" aria-live="polite">
+            <svg class="t-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3 id="st-title">Checking meritNAMA…</h3>
+            <p id="st-text">Asking the site how it is.</p>
+            <div class="t-row" id="st-row"><noscript><a class="small-btn" href="https://meritnama.online/">Open meritNAMA</a></noscript></div>
+          </div>
+          <div class="toast offer" id="st-offer" hidden>
+            <svg class="t-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.6"/></svg>
+            <h3 id="st-offer-title">Offer</h3>
+            <p id="st-offer-text"></p>
+            <div class="t-row">
+              <div class="count" aria-label="Offer ends in"><span id="cd-d">–<small>DAYS</small></span><span id="cd-h">–<small>HRS</small></span><span id="cd-m">–<small>MIN</small></span><span id="cd-s">–<small>SEC</small></span></div>
+              <a class="small-btn" id="st-offer-go" href="https://meritnama.online/sign-in">Get access</a>
+            </div>
+          </div>
+          <div class="st-panel">
+            <div class="st-panel-h"><h3>Recent incidents</h3><span class="chip">recorded by GitHub</span></div>
+            <div id="st-incidents"><p class="st-empty">Loading the history…</p></div>
+          </div>
+        </div>
+        <div class="st-card" id="st-card" data-state="checking" aria-label="Live status">
+          <div class="st-card-h">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Live status</h3>
+            <small id="st-checked">checking…</small>
+          </div>
+          <div class="tiles">
+            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg>Website</div><div class="v" id="st-web">…</div></div>
+            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database</div><div class="v" id="st-db">…</div></div>
+            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Last data pull</div><div class="v" id="st-pull">–</div><div class="s" id="st-pull-s"></div></div>
+            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Next PHF step</div><div class="v" id="st-next">–</div><div class="s" id="st-next-s"></div></div>
+          </div>
+          <div class="uptime">
+            <div class="uptime-h"><span>Up in the last 90 days</span><b id="st-pct">–</b></div>
+            <div class="bars" id="st-bars" aria-label="Daily uptime, last 90 days"></div>
+            <div class="uptime-f"><span>90 DAYS AGO</span><span>TODAY</span></div>
+          </div>
+          <p class="st-foot">Times are Pakistan time. Days before the checks began show grey.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="features" aria-labelledby="features-title">
     <div class="wrap">
       <span class="kicker">What's in the new site</span>
@@ -274,6 +325,7 @@ footer p { margin: 18px 0 0; }
   </div>
 </footer>
 
+<script src="assets/js/status.js" defer></script>
 <script>
 (function () {
   "use strict";

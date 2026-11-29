@@ -1,0 +1,47 @@
+name: Status check
+
+# Every 10 minutes: is meritnama.online up? Results go to status.json on the status-data branch
+# (one commit, replaced each time), which the status band on index.html reads. GitHub may run a
+# scheduled job a few minutes late; that only makes a check later, never wrong.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check out the status data
+        run: |
+          git config user.name "meritnama-status"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin status-data >/dev/null; then
+            git fetch --depth 1 origin status-data
+            git worktree add data FETCH_HEAD
+          else
+            git worktree add --orphan -b status-data data
+          fi
+      - name: Check the site
+        run: node tools/status-check.mjs data/status.json
+      - name: Save
+        working-directory: data
+        run: |
+          git add status.json
+          # One commit, replaced each run: the file is the record, not the history.
+          git commit -q --amend -m "Status data" 2>/dev/null || git commit -q -m "Status data"
+          git push -q --force origin HEAD:status-data
