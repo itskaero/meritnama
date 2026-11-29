@@ -22,6 +22,9 @@
  *               status.json on the status-data branch, written every 10 minutes by
  *               .github/workflows/status.yml: 90 days of checks and the incidents.
  *
+ * film         Optional campaign film shown instead of the showcase: { src, src720, poster, label }.
+ *               Remove it (or set null) to bring the showcase film back.
+ *
  * buildProgress 0–100. How much of the rebuild is done; drives the beam,
  *               the status card and the ring on index.html.
  * newSiteUrl    The new site's address, used by the "meritnama.online" links.
@@ -40,5 +43,12 @@ window.MERITNAMA_CONFIG = {
   buildProgress: 65,
   newSiteUrl: "https://meritnama.online/",
   statusUrl: "https://meritnama.online/api/status",
-  statusHistoryUrl: "https://raw.githubusercontent.com/itskaero/meritnama/status-data/status.json"
+  statusHistoryUrl: "https://raw.githubusercontent.com/itskaero/meritnama/status-data/status.json",
+  // Induction 22 campaign (free trial 30 Nov 8 am – 1 Dec 2 pm). Delete this block to restore the showcase.
+  film: {
+    src: "assets/video/induction22-1080.mp4",
+    src720: "assets/video/induction22-720.mp4",
+    poster: "assets/video/induction22-poster.jpg",
+    label: "meritNAMA for induction 22, a 37 second film: the candidates list, the degree marks meritNAMA fills in, the house job marks it corrects, the estimated list both ways, and the free trial."
+  }
 };

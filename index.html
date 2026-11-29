@@ -146,9 +146,59 @@ footer a:hover, footer a:focus-visible { color: var(--violet-pale); }
 footer p { margin: 18px 0 0; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .intro, .shade, .enter, .ghost { transition: none; } }
+
+/* ── One fixed bar with the tabs (meritNAMA · Status · How to use) ── */
+header.top { position: fixed; z-index: 30; padding-bottom: 14px; transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
+header.top.solid { background: rgba(12,12,14,.86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom-color: rgba(243,238,229,.08); }
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 14px; border: 1px solid var(--line); background: rgba(12,12,14,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.tabs a { display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; color: var(--ink-dim); text-decoration: none; white-space: nowrap; }
+.tabs a:hover, .tabs a:focus-visible { color: var(--ink); }
+.tabs a[aria-selected="true"] { color: #fff; background: rgba(123,97,255,.55); box-shadow: inset 0 -2px 0 var(--violet-soft); }
+.tabpane[hidden] { display: none; }
+#tab-status, #tab-how { padding-top: 70px; }
+body:not([data-tab="entry"]) .film-only { display: none; }
+.how-grid { margin-top: 36px; display: grid; gap: 28px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 960px) { .how-grid { grid-template-columns: 1fr; } }
+.how-player video { width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; border: 1px solid var(--line); background: #000; display: block; }
+.how-note { margin: 10px 0 0; font-size: 13px; color: var(--ink-faint); }
+.how-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; }
+.how-steps li { counter-increment: step; position: relative; padding: 16px 18px 16px 62px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); font-size: 15px; line-height: 1.55; color: var(--ink-dim); }
+.how-steps li::before { content: counter(step); position: absolute; left: 16px; top: 15px; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; color: #fff; background: rgba(123,97,255,.55); }
+.how-steps b { color: var(--ink); }
+.how-cta { margin-top: 30px; display: flex; }
+@media (max-width: 720px) {
+  header.top { flex-wrap: wrap; row-gap: 10px; }
+  .tabs { order: 3; width: 100%; justify-content: space-between; }
+  .tabs a { flex: 1; justify-content: center; padding: 0 8px; font-size: 13px; }
+  #tab-status, #tab-how { padding-top: 120px; }
+  #sound-label { display: none; }
+}
 </style>
 </head>
 <body>
+  <header class="top">
+    <a class="brand" href="https://meritnama.online/" data-new-site aria-label="meritNAMA, open the new site">
+      <svg viewBox="0 0 110 106" aria-hidden="true"><path d="M14 90 V44 a13 13 0 0 1 26 0 V90 M40 44 a13 13 0 0 1 26 0 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0 V98" fill="none" stroke="#F3EEE5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="12" r="6.5" fill="#9B87FF"/></svg>
+      <span>merit<b>NAMA</b></span>
+    </a>
+    <nav class="tabs" aria-label="Sections" role="tablist">
+      <a href="#" role="tab" data-tab="entry" aria-selected="true">meritNAMA</a>
+      <a href="#status" role="tab" data-tab="status" aria-selected="false">Status</a>
+      <a href="#how-to-use" role="tab" data-tab="how" aria-selected="false">How to use</a>
+    </nav>
+    <div class="actions">
+      <a class="ghost status-pill" id="st-pill" href="#status" data-state="checking"><i class="sdot"></i><span id="st-pill-text">Checking…</span></a>
+      <button class="ghost film-only" id="sound" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" opacity=".35"/></svg>
+        <span id="sound-label">Sound on</span>
+      </button>
+      <button class="ghost film-only" id="replay" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        Replay
+      </button>
+    </div>
+  </header>
+<div class="tabpane" id="tab-entry" data-pane="entry">
 <div class="stage">
   <video id="film" playsinline muted preload="auto" poster="assets/video/meritnama-showcase-poster.jpg" aria-label="meritNAMA, a 40 second film: the logo, what the new site does, a screen recording of it in use, and the motto.">
     <source src="assets/video/meritnama-showcase-720.mp4" type="video/mp4" media="(max-width: 900px)">
@@ -157,23 +207,6 @@ footer p { margin: 18px 0 0; }
   <div class="shade"></div>
   <div class="bar" aria-hidden="true"><i id="progress"></i></div>
 
-  <header class="top">
-    <a class="brand" href="https://meritnama.online/" data-new-site aria-label="meritNAMA, open the new site">
-      <svg viewBox="0 0 110 106" aria-hidden="true"><path d="M14 90 V44 a13 13 0 0 1 26 0 V90 M40 44 a13 13 0 0 1 26 0 a14 14 0 1 1 28 0 a14 14 0 1 1 -28 0 V98" fill="none" stroke="#F3EEE5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="12" r="6.5" fill="#9B87FF"/></svg>
-      <span>merit<b>NAMA</b></span>
-    </a>
-    <div class="actions">
-      <a class="ghost status-pill" id="st-pill" href="#status" data-state="checking"><i class="sdot"></i><span id="st-pill-text">Checking…</span></a>
-      <button class="ghost" id="sound" type="button" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" opacity=".35"/></svg>
-        <span id="sound-label">Sound on</span>
-      </button>
-      <button class="ghost" id="replay" type="button" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-        Replay
-      </button>
-    </div>
-  </header>
 
   <div class="dock">
     <div class="intro">
@@ -192,54 +225,6 @@ footer p { margin: 18px 0 0; }
 </div>
 
 <main>
-  <section class="band status-band" id="status" aria-labelledby="status-title">
-    <div class="wrap">
-      <span class="kicker">Status</span>
-      <h2 id="status-title">Is meritNAMA <em>up?</em></h2>
-      <p class="lead">This page lives on GitHub, so it loads even when meritNAMA's own server is down. It asks the site every 30 seconds, and GitHub checks it every 10 minutes for the history below.</p>
-      <div class="st-grid">
-        <div class="st-col">
-          <div class="toast" id="st-toast" data-state="checking" role="status" aria-live="polite">
-            <svg class="t-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            <h3 id="st-title">Checking meritNAMA…</h3>
-            <p id="st-text">Asking the site how it is.</p>
-            <div class="t-row" id="st-row"><noscript><a class="small-btn" href="https://meritnama.online/">Open meritNAMA</a></noscript></div>
-          </div>
-          <div class="toast offer" id="st-offer" hidden>
-            <svg class="t-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.6"/></svg>
-            <h3 id="st-offer-title">Offer</h3>
-            <p id="st-offer-text"></p>
-            <div class="t-row">
-              <div class="count" aria-label="Offer ends in"><span id="cd-d">–<small>DAYS</small></span><span id="cd-h">–<small>HRS</small></span><span id="cd-m">–<small>MIN</small></span><span id="cd-s">–<small>SEC</small></span></div>
-              <a class="small-btn" id="st-offer-go" href="https://meritnama.online/sign-in">Get access</a>
-            </div>
-          </div>
-          <div class="st-panel">
-            <div class="st-panel-h"><h3>Recent incidents</h3><span class="chip">recorded by GitHub</span></div>
-            <div id="st-incidents"><p class="st-empty">Loading the history…</p></div>
-          </div>
-        </div>
-        <div class="st-card" id="st-card" data-state="checking" aria-label="Live status">
-          <div class="st-card-h">
-            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Live status</h3>
-            <small id="st-checked">checking…</small>
-          </div>
-          <div class="tiles">
-            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg>Website</div><div class="v" id="st-web">…</div></div>
-            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database</div><div class="v" id="st-db">…</div></div>
-            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Last data pull</div><div class="v" id="st-pull">–</div><div class="s" id="st-pull-s"></div></div>
-            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Next PHF step</div><div class="v" id="st-next">–</div><div class="s" id="st-next-s"></div></div>
-          </div>
-          <div class="uptime">
-            <div class="uptime-h"><span>Up in the last 90 days</span><b id="st-pct">–</b></div>
-            <div class="bars" id="st-bars" aria-label="Daily uptime, last 90 days"></div>
-            <div class="uptime-f"><span>90 DAYS AGO</span><span>TODAY</span></div>
-          </div>
-          <p class="st-foot">Times are Pakistan time. Days before the checks began show grey.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <section class="band" id="features" aria-labelledby="features-title">
     <div class="wrap">
@@ -304,6 +289,90 @@ footer p { margin: 18px 0 0; }
     </div>
   </section>
 </main>
+</div>
+<div class="tabpane" id="tab-status" data-pane="status" hidden>
+<main>
+  <section class="band status-band" id="status" aria-labelledby="status-title">
+    <div class="wrap">
+      <span class="kicker">Status</span>
+      <h2 id="status-title">Is meritNAMA <em>up?</em></h2>
+      <p class="lead">This page lives on GitHub, so it loads even when meritNAMA's own server is down. It asks the site every 30 seconds, and GitHub checks it every 10 minutes for the history below.</p>
+      <div class="st-grid">
+        <div class="st-col">
+          <div class="toast" id="st-toast" data-state="checking" role="status" aria-live="polite">
+            <svg class="t-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3 id="st-title">Checking meritNAMA…</h3>
+            <p id="st-text">Asking the site how it is.</p>
+            <div class="t-row" id="st-row"><noscript><a class="small-btn" href="https://meritnama.online/">Open meritNAMA</a></noscript></div>
+          </div>
+          <div class="toast offer" id="st-offer" hidden>
+            <svg class="t-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9-9-9z"/><circle cx="8" cy="8" r="1.6"/></svg>
+            <h3 id="st-offer-title">Offer</h3>
+            <p id="st-offer-text"></p>
+            <div class="t-row">
+              <div class="count" aria-label="Offer ends in"><span id="cd-d">–<small>DAYS</small></span><span id="cd-h">–<small>HRS</small></span><span id="cd-m">–<small>MIN</small></span><span id="cd-s">–<small>SEC</small></span></div>
+              <a class="small-btn" id="st-offer-go" href="https://meritnama.online/sign-in">Get access</a>
+            </div>
+          </div>
+          <div class="st-panel">
+            <div class="st-panel-h"><h3>Recent incidents</h3><span class="chip">recorded by GitHub</span></div>
+            <div id="st-incidents"><p class="st-empty">Loading the history…</p></div>
+          </div>
+        </div>
+        <div class="st-card" id="st-card" data-state="checking" aria-label="Live status">
+          <div class="st-card-h">
+            <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>Live status</h3>
+            <small id="st-checked">checking…</small>
+          </div>
+          <div class="tiles">
+            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3 7 4-14 3 7h4"/></svg>Website</div><div class="v" id="st-web">…</div></div>
+            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Database</div><div class="v" id="st-db">…</div></div>
+            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Last data pull</div><div class="v" id="st-pull">–</div><div class="s" id="st-pull-s"></div></div>
+            <div class="tile"><div class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Next PHF step</div><div class="v" id="st-next">–</div><div class="s" id="st-next-s"></div></div>
+          </div>
+          <div class="uptime">
+            <div class="uptime-h"><span>Up in the last 90 days</span><b id="st-pct">–</b></div>
+            <div class="bars" id="st-bars" aria-label="Daily uptime, last 90 days"></div>
+            <div class="uptime-f"><span>90 DAYS AGO</span><span>TODAY</span></div>
+          </div>
+          <p class="st-foot">Times are Pakistan time. Days before the checks began show grey.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+<div class="tabpane" id="tab-how" data-pane="how" hidden>
+<main>
+  <section class="band how-band" aria-labelledby="how-title">
+    <div class="wrap">
+      <span class="kicker">How to use</span>
+      <h2 id="how-title">Five steps, <em>thirty seconds.</em></h2>
+      <div class="how-grid">
+        <div class="how-player">
+          <video id="how-film" controls playsinline preload="metadata" poster="assets/video/howto-poster.jpg" aria-label="How to use meritNAMA, a 32 second walkthrough with sample applicants.">
+            <source src="assets/video/howto-720.mp4" type="video/mp4" media="(max-width: 900px)">
+            <source src="assets/video/howto-1080.mp4" type="video/mp4">
+          </video>
+          <p class="how-note">Shown with sample applicants. Sound is on the play button.</p>
+        </div>
+        <ol class="how-steps">
+          <li><b>Start your free trial.</b> On meritnama.online, choose Request access and type your email. Free until 1 Dec, 2 pm; then PKR 500.</li>
+          <li><b>Find yourself.</b> Search by name, PMDC number or applicant ID. Link your applicant ID once and the site follows you.</li>
+          <li><b>Read your marks, part by part.</b> Degree, house job, positions and PGET, worked out from your records, with PHF's figure where it differs.</li>
+          <li><b>See how close each choice is.</b> Every preference beside the estimated closing merit, and how far above or below you are.</li>
+          <li><b>Flip the estimated list.</b> Switch between meritNAMA's corrected marks and PHF's, and see where you land.</li>
+        </ol>
+      </div>
+      <div class="row how-cta">
+        <a class="enter" href="https://meritnama.online/" data-new-site>Enter meritNAMA
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
 
 <footer>
   <div class="wrap">
@@ -325,6 +394,37 @@ footer p { margin: 18px 0 0; }
   </div>
 </footer>
 
+<script>
+(function () {
+  "use strict";
+  var NAMES = { "": "entry", "#status": "status", "#how-to-use": "how" };
+  var header = document.querySelector("header.top");
+  var film = document.getElementById("film"), how = document.getElementById("how-film");
+  function show(hash, scroll) {
+    var tab = NAMES[hash] || "entry";
+    document.body.setAttribute("data-tab", tab);
+    document.querySelectorAll("[data-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== tab; });
+    document.querySelectorAll(".tabs [data-tab]").forEach(function (a) { a.setAttribute("aria-selected", a.getAttribute("data-tab") === tab ? "true" : "false"); });
+    if (tab !== "entry" && film && !film.paused) film.pause();
+    if (tab !== "how" && how && !how.paused) how.pause();
+    solid();
+    if (scroll) window.scrollTo(0, 0);
+  }
+  function solid() { header.classList.toggle("solid", document.body.getAttribute("data-tab") !== "entry" || window.scrollY > 40); }
+  document.querySelectorAll(".tabs [data-tab], a.status-pill").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var h = a.getAttribute("href") === "#" ? "" : a.getAttribute("href");
+      if (location.hash !== h) history.pushState(null, "", h || location.pathname + location.search);
+      show(h, true);
+    });
+  });
+  window.addEventListener("popstate", function () { show(location.hash, true); });
+  window.addEventListener("hashchange", function () { show(location.hash, true); });
+  window.addEventListener("scroll", solid, { passive: true });
+  show(location.hash, false);
+})();
+</script>
 <script src="assets/js/status.js" defer></script>
 <script>
 (function () {
@@ -335,6 +435,13 @@ footer p { margin: 18px 0 0; }
   if (cfg.appUrl) document.querySelectorAll("[data-app-link]").forEach(function (a) { a.href = cfg.appUrl; });
 
   var film = document.getElementById("film");
+  // A campaign film (site.config.js "film") replaces the showcase while it runs; removing it brings the showcase back.
+  if (cfg.film && cfg.film.src) {
+    film.innerHTML = (cfg.film.src720 ? '<source src="' + cfg.film.src720 + '" type="video/mp4" media="(max-width: 900px)">' : "") + '<source src="' + cfg.film.src + '" type="video/mp4">';
+    if (cfg.film.poster) film.poster = cfg.film.poster;
+    if (cfg.film.label) film.setAttribute("aria-label", cfg.film.label);
+    film.load();
+  }
   var sound = document.getElementById("sound");
   var label = document.getElementById("sound-label");
   var wave = document.getElementById("wave");
