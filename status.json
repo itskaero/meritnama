@@ -1,0 +1,61 @@
+{
+ "days": {
+  "2026-11-29": {
+   "up": 2,
+   "partial": 0,
+   "down": 0
+  },
+  "2026-11-30": {
+   "up": 1,
+   "partial": 0,
+   "down": 1
+  },
+  "2026-12-01": {
+   "up": 2,
+   "partial": 0,
+   "down": 0
+  },
+  "2026-12-02": {
+   "up": 1,
+   "partial": 0,
+   "down": 0
+  },
+  "2026-12-03": {
+   "up": 1,
+   "partial": 0,
+   "down": 0
+  },
+  "2026-12-04": {
+   "up": 0,
+   "partial": 0,
+   "down": 2
+  },
+  "2026-12-05": {
+   "up": 0,
+   "partial": 0,
+   "down": 3
+  }
+ },
+ "incidents": [
+  {
+   "start": "2026-12-04T07:20:38.196Z",
+   "end": null,
+   "state": "down"
+  },
+  {
+   "start": "2026-11-30T00:30:32.867Z",
+   "end": "2026-11-30T08:59:13.133Z",
+   "state": "down"
+  }
+ ],
+ "last": {
+  "at": "2026-12-05T13:47:02.225Z",
+  "state": "down",
+  "http": null,
+  "database": null,
+  "lastPull": null,
+  "next": null,
+  "offer": null
+ },
+ "updatedAt": "2026-12-05T13:47:02.225Z"
+}
