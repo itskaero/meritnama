@@ -421,7 +421,7 @@
       <div class="thread-detail-body">${esc(data.body)}</div>
       <div class="thread-detail-footer">
         <button class="cf-like-btn${likedByMe ? ' active' : ''}" id="postLikeBtn">&#10084; <span id="postLikeCount">${data.likeCount || 0}</span></button>
-        <a class="cf-chat-link" href="simulation.html?tab=community&room=${esc(room)}" target="_blank" rel="noopener">&#9889; Discuss live in Chat &rarr;</a>
+        <a class="cf-chat-link" href="https://meritnama.online/" target="_blank" rel="noopener">&#9889; Discuss live in Chat &rarr;</a>
         ${isOwn ? `<button class="cf-delete-btn" id="postDeleteBtn">Delete</button>` : ''}
       </div>`;
 

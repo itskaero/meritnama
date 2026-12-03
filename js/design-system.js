@@ -199,19 +199,12 @@
     // Sensible defaults matching the proposed IA — pages can add more via
     // MN.commandPalette.register(), or replace entirely with .items = [].
     cmdkItems = [
-      { group: 'Analyze', icon: '\u{1F4CA}', label: 'Merit Table', href: 'app.html?tab=merit' },
-      { group: 'Analyze', icon: '\u{1F3AF}', label: 'My Prediction', href: 'app.html?tab=predictor' },
-      { group: 'Analyze', icon: '\u{1F9EE}', label: 'Calculator', href: 'app.html?tab=calculator' },
-      { group: 'Analyze', icon: '⚖️', label: 'Compare Specialties', href: 'app.html?tab=compare' },
-      { group: 'Induction Portal', icon: '\u{1F393}', label: 'Induction Portal — Guide', href: 'simulation.html' },
-      { group: 'Induction Portal', icon: '\u{1F465}', label: 'Candidate Pool', href: 'simulation.html?tab=candidates' },
-      { group: 'Induction Portal', icon: '⚡', label: 'Seat Allocation', href: 'simulation.html?tab=simulation' },
+      { group: 'meritNAMA', icon: '\u{1F3AF}', label: 'Open meritNAMA', href: 'https://meritnama.online/' },
       { group: 'Directory', icon: '\u{1F3E5}', label: 'Hospitals', href: 'hospitals.html' },
       { group: 'Directory', icon: '✅', label: 'Accreditation', href: 'accreditation.html' },
       { group: 'Community', icon: '\u{1F4AC}', label: 'Discussion', href: 'reviews.html' },
       { group: 'Community', icon: '\u{1F30D}', label: 'Community Feed', href: 'community.html' },
       { group: 'Community', icon: '\u{1F4D6}', label: 'Editorial', href: 'editorial.html' },
-      { group: 'Account', icon: '\u{1F464}', label: 'My Profile', href: 'candidate.html' },
     ];
   }
   cmdkRegisterDefaults();

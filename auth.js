@@ -155,7 +155,7 @@
         : initial;
       var btn = document.createElement('a');
       btn.id = 'profileNavBtn';
-      btn.href = 'candidate.html';
+      btn.href = 'https://meritnama.online/';
       btn.title = 'My Profile — ' + email;
       btn.innerHTML =
         '<span class="profile-nav-avatar">' + avatarHtml + '</span>' +

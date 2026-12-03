@@ -359,7 +359,6 @@ function renderArticle(article) {
       <button class="ed-action-btn" onclick="edShare()">&#128279; Share</button>
       <button class="ed-action-btn" onclick="window.print()">&#128424; Print</button>
       <span class="ed-action-spacer"></span>
-      ${isAdminEmail(getSessionEmail()) ? `<a href="editorial-admin.html#edit=${edEsc(article.slug)}" class="ed-action-btn" style="text-decoration:none;">&#9998; Edit</a>` : ''}
     </div>
     ${relatedHtml}
     <div class="ed-comments" id="edComments">

@@ -218,7 +218,6 @@ body:not([data-tab="entry"]) .film-only { display: none; }
       <a class="enter" href="https://meritnama.online/" data-new-site>Enter meritNAMA
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="prev" href="app.html" data-app-link>Open the previous version</a>
     </div>
   </div>
   <a class="scroll-cue" href="#features">More below</a>
@@ -269,7 +268,7 @@ body:not([data-tab="entry"]) .film-only { display: none; }
       <div class="faq">
         <details><summary>Is meritNAMA an official induction portal?</summary><p>No. meritNAMA is independent and not part of PHF, CPSP, the Health Department or any admissions authority. Applications, consent and results happen only through the official channels.</p></details>
         <details><summary>Does an estimate mean I will get that seat?</summary><p>No. Estimates use the data we have and stated assumptions. Real results depend on official lists, consent, joining and corrections that an estimate cannot know in advance.</p></details>
-        <details><summary>What happened to the previous site?</summary><p>It still works. Use <a href="app.html" data-app-link>Open the previous version</a> at the top of this page. New features are added to the new site only.</p></details>
+        <details><summary>What happened to the previous site?</summary><p>It has been retired. The new meritNAMA at meritnama.online replaces it, and all new features are added there only.</p></details>
         <details><summary>Who can see my preference lists?</summary><p>Only you. meritNAMA never publishes a candidate's plans. The <a href="privacy.html">privacy policy</a> has the details.</p></details>
         <details><summary>I found an error. How do I report it?</summary><p>Email <a href="mailto:itskaero@gmail.com">itskaero@gmail.com</a> with the induction, the round and a link to the official document. We check every report against the source.</p></details>
       </div>
@@ -284,7 +283,6 @@ body:not([data-tab="entry"]) .film-only { display: none; }
         <a class="enter" href="https://meritnama.online/" data-new-site>Enter meritNAMA
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="prev" href="app.html" data-app-link>Open the previous version</a>
       </div>
     </div>
   </section>
@@ -432,7 +430,6 @@ body:not([data-tab="entry"]) .film-only { display: none; }
   var cfg = window.MERITNAMA_CONFIG || {};
   var NEW_URL = cfg.newSiteUrl || "https://meritnama.online/";
   document.querySelectorAll("[data-new-site]").forEach(function (a) { a.href = NEW_URL; });
-  if (cfg.appUrl) document.querySelectorAll("[data-app-link]").forEach(function (a) { a.href = cfg.appUrl; });
 
   var film = document.getElementById("film");
   // A campaign film (site.config.js "film") replaces the showcase while it runs; removing it brings the showcase back.

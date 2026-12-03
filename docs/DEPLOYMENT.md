@@ -8,12 +8,17 @@ uses GitHub Pages.
 Workflow: `.github/workflows/render-firebase-config.yml` (runs on push to `main`).
 
 1. Renders `firebase-config.js` and `firebase-messaging-sw.js` from repository secrets
-   (needed by the legacy app pages, not by the landing page).
-2. Runs the legacy candidate-data steps (`build_candidate_auth_index.py`, stamping
-   `simulation.html`). These leave with the legacy app — see ARCHITECTURE.md.
-3. Copies the repo to `_site/`, excluding `.github/`, `scripts/`, `docs/`,
-   `assets/images/source/`, `*.md`, rules and templates.
-4. Deploys `_site/` to Pages.
+   (needed by the public resource pages that talk to Firebase).
+2. Runs `build_candidate_auth_index.py` for the public access-request flow.
+3. Copies **only the new public site** to `_site/`: the landing, policy pages,
+   public resource pages, their scripts, the four published data files they need,
+   and `assets/`. The legacy app (`app.html`, `simulation.html`, `candidate.html`,
+   `admin.html`, `js/sim-*`, Firebase functions and the candidate datasets) is
+   deliberately not copied, so it is not reachable on the live site.
+4. Strips CNIC/phone fields from the published data and fails if any remain.
+5. Deploys `_site/` to Pages.
+
+To add a new public page, add it to the copy list in that workflow.
 
 ### Base paths
 

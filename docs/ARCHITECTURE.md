@@ -65,12 +65,14 @@ this repository.
   and simulation runs, audit history, settings and health
 - The canonical datasets, the scoring calculation engine and the allocation engine
 
-## Current state (October 2026) and transition
+## Current state (December 2026) and transition
 
-This repository still contains the **legacy application** — `app.html`,
+This repository still **contains** the legacy application — `app.html`,
 `simulation.html`, `candidate.html`, `admin.html`, `js/`, the Python pipeline,
-Firebase configuration and the full `data/` and `inductions/` datasets. It is the
-production product today and is left working.
+Firebase configuration and the full `data/` and `inductions/` datasets — but it is
+**no longer deployed**. The Pages workflow publishes the new public site only
+(landing, policy pages and the public resource pages); the legacy entry points and
+candidate datasets are excluded from `_site/`.
 
 The transition is incremental (see [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_ROADMAP.md)):
 
@@ -80,10 +82,9 @@ The transition is incremental (see [IMPLEMENTATION_ROADMAP.md](IMPLEMENTATION_RO
 3. Move candidate-level datasets and privileged pages out of this repository once the
    private app serves them. **This step is required** before the public/private
    boundary above is actually true — see [SECURITY.md](SECURITY.md).
-4. Switch `appUrl` to the private app and turn off `legacySessionRedirect`.
+4. ✅ Point `appUrl` at the new site and stop publishing the legacy app.
 
-Until step 3, treat everything under `data/`, `inductions/` and the gated pages as
-legacy-app material, not as part of the public website.
+The legacy files remain in the repository for reference until step 3 deletes them.
 
 ## Configuration
 
@@ -92,7 +93,7 @@ public; never put secrets, internal hostnames or API keys in it.
 
 | Key | Purpose |
 |---|---|
-| `appUrl` | Target of every `[data-app-link]` (Sign in, final CTA, footer). Currently `app.html`. |
+| `appUrl` | Target of every `[data-app-link]` (Sign in, final CTA, footer). Currently `https://meritnama.online/`. |
 | `appHealthUrl` | Optional health URL of the private app; enables the availability notice. |
-| `legacySessionRedirect` | Keeps the old "signed-in users skip the landing page" behaviour. `?home` bypasses it. |
+| `legacySessionRedirect` | Kept for the old static pages; off, because the legacy app is no longer published. |
 | `homepageContentUrl` | Read-only Firestore document with the admin-edited hero subhead and snapshot figures. |

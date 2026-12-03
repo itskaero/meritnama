@@ -54,50 +54,42 @@ jobs:
       - name: Sanitize candidate JSON and build auth index
         run: python3 build_candidate_auth_index.py
 
-      - name: Stamp candidate data info into simulation.html
+      - name: Prepare site directory (new site only)
+        # The legacy application (app.html, simulation.html, candidate.html, admin.html,
+        # its Firebase functions and the candidate datasets) is no longer published.
+        # Only the public landing, its policy pages and the public resource pages ship.
         run: |
-          JSON_FILE="data/induction21_candidates.json"
-          if [ -f "$JSON_FILE" ]; then
-            # Count top-level array entries
-            CANDIDATE_COUNT=$(python3 -c "import json,sys; d=json.load(open('$JSON_FILE')); print(f'{len(d):,}')")
-            # Use the file's last-modified time in Git (commit date), formatted as YYYY-MM-DD HH:MM
-            CANDIDATE_UPDATED=$(git log -1 --format="%ci" -- "$JSON_FILE" | cut -c1-16 | tr 'T' ' ')
-            # Fallback: use current UTC time if file has no git history yet
-            if [ -z "$CANDIDATE_UPDATED" ]; then
-              CANDIDATE_UPDATED=$(date -u '+%Y-%m-%d %H:%M')
-            fi
-          else
-            CANDIDATE_COUNT="0"
-            CANDIDATE_UPDATED=$(date -u '+%Y-%m-%d %H:%M')
-          fi
-          export CANDIDATE_COUNT CANDIDATE_UPDATED
-          echo "Candidate count: $CANDIDATE_COUNT  Updated: $CANDIDATE_UPDATED"
-          envsubst '$CANDIDATE_COUNT $CANDIDATE_UPDATED' < simulation.html > simulation.html.tmp
-          mv simulation.html.tmp simulation.html
+          set -euo pipefail
+          mkdir -p _site/js _site/data _site/assets
 
-      - name: Prepare site directory
-        run: |
-          mkdir _site
-          rsync -a \
-            --exclude='.git/' \
-            --exclude='.github/' \
-            --exclude='_site/' \
-            --exclude='officialMeritList/' \
-            --exclude='officialGazette/' \
-            --exclude='scripts/' \
-            --exclude='docs/' \
-            --exclude='assets/images/source/' \
-            --exclude='*.md' \
-            --exclude='firebase-config.template.js' \
-            --exclude='firebase-messaging-sw.template.js' \
-            --exclude='firestore.rules' \
-            . _site/
+          # Landing, policy pages and public resources.
+          cp index.html site.config.js privacy.html terms.html \
+             hospitals.html hospital.html accreditation.html reviews.html \
+             donate.html community.html editorial.html request-access.html \
+             home-legacy.html story.html _site/
+
+          cp logo.svg logo.png styles.css auth.css editorial-styles.css _site/
+          cp firebase-config.js _site/
+
+          # Scripts used by the public pages only.
+          cp reviews.js access-request.js auth.js presence.js editorial.js \
+             charts.js screenshot-guard.js _site/
+          cp js/design-system.js js/shortlist.js js/sticky-offset.js js/community.js \
+             js/editorial-charts.js js/editorial-stats.js _site/js/
+
+          # Published data needed by those pages.
+          cp data/flat_lookup.json data/induction21_seats.json \
+             data/cpsp_accreditation.json data/candidate_auth_index.json _site/data/
+
+          # New-site stylesheet, status assets, film and imagery.
+          cp -R assets/. _site/assets/
+          rm -rf _site/assets/images/source
 
       - name: Strip national ID and phone fields from the published copy
         # Belt and braces: even if a raw upload slips into the repo, the site never serves them.
         run: |
-          python3 tools/strip_pii.py _site/data _site/inductions
-          python3 tools/strip_pii.py --check _site/data _site/inductions
+          python3 tools/strip_pii.py _site/data
+          python3 tools/strip_pii.py --check _site/data
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
