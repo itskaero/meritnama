@@ -1,0 +1,45 @@
+name: Status log
+
+# Every 15 minutes: check meritnama.online and add the result to log.json on the
+# status-log branch (kept off main so the page is not rebuilt on every check).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-log
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          ref: status-log
+          path: log
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check and log
+        run: node site/tools/log-status.mjs log/log.json
+      - name: Save the log
+        working-directory: log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add log.json
+          git diff --cached --quiet && exit 0
+          # One commit, replaced each time, so 35,000 checks a year do not pile up.
+          git commit -q --amend -m "Status log"
+          git push -q -f origin status-log
