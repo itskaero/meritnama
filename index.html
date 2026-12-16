@@ -448,7 +448,7 @@ $("#form").addEventListener("submit", (e) => {
 // outsiders can't reach it, so the page shows the latest check made from inside the members' network.
 // Both are also checked every 15 minutes by a scheduled job that keeps log.json on the status-log branch.
 const SITE = "https://meritnama.online";
-const LOG = "https://raw.githubusercontent.com/itskaero/meritNAMA/status-log/log.json";
+const LOG = "https://raw.githubusercontent.com/itskaero/meritnama/status-log/log.json";
 const NAME = { private: "Tailscale", public: "meritnama.online" };
 const WORD = { checking: "Checking…", up: "Online", degraded: "Slow", down: "Offline", unknown: "Not checked" };
 const fromLog = (st) => (st === "up" ? "up" : st === "slow" ? "degraded" : "down");
