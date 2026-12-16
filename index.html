@@ -5,99 +5,304 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#050807">
+<meta name="theme-color" content="#0b0c0c">
 <title>meritNAMA</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 106'%3E%3Crect width='110' height='106' rx='24' fill='%23050807'/%3E%3Cpath d='M18 88 V50 a11 11 0 0 1 22 0 V88 M40 50 a11 11 0 0 1 22 0 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 V94' fill='none' stroke='%23eef3f0' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='80' cy='20' r='7' fill='%23c8f56a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 106'%3E%3Crect width='110' height='106' rx='24' fill='%230b0c0c'/%3E%3Cpath d='M18 88 V50 a11 11 0 0 1 22 0 V88 M40 50 a11 11 0 0 1 22 0 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 V94' fill='none' stroke='%23ececec' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='80' cy='20' r='7' fill='%238fc79f'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:dark;--bg:#050807;--edge:rgba(255,255,255,.08);--ink:#eef3f0;--muted:#93a39c;--mint:#7ee0b0;--lime:#c8f56a;--lilac:#c7a6ff}
+:root{
+  color-scheme:dark;
+  --bg:#0b0c0c; --card:#111312; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --ink:#ececec; --soft:#c4c7c5; --muted:#868b88; --green:#8fc79f; --red:#d98c8c; --amber:#d8b56a;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.4,.5,1);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header{display:flex;align-items:center;gap:10px;padding:22px 0}
-header svg{width:28px;height:28px}
-header b{font-weight:700;letter-spacing:.02em}
-h1{font-size:clamp(26px,4.4vw,36px);line-height:1.15;margin:28px 0 10px}
-h2{font-size:19px;margin:0 0 10px}
-p{margin:0 0 12px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 .muted{color:var(--muted)}
-.tag{display:inline-block;font-size:13px;color:var(--mint);border:1px solid rgba(126,224,176,.3);border-radius:99px;padding:3px 11px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}
-.card{border:1px solid var(--edge);border-radius:16px;padding:18px}
-ul{margin:0;padding-left:18px;color:#cbd8d2;font-size:15px}
-li{margin:5px 0}
-details{border-bottom:1px solid var(--edge);padding:12px 0}
-summary{cursor:pointer;font-weight:600}
-details p{color:#cbd8d2;margin:8px 0 0;font-size:15px}
-form{display:grid;gap:12px;margin-top:12px}
+
+/* light from above */
+.beam{position:absolute;inset:0 0 auto 0;height:720px;pointer-events:none;overflow:hidden;z-index:0}
+.beam::before{content:"";position:absolute;left:50%;top:-180px;width:760px;height:760px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(143,199,159,.11),rgba(143,199,159,.04) 55%,transparent 75%);filter:blur(10px)}
+.beam::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;
+  -webkit-mask:radial-gradient(ellipse 60% 55% at 50% 30%,#000 10%,transparent 70%);mask:radial-gradient(ellipse 60% 55% at 50% 30%,#000 10%,transparent 70%);opacity:.55}
+.drift{position:absolute;color:rgba(236,236,236,.07);font:300 15px/1 ui-monospace,Consolas,monospace;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(0,-18px,0) rotate(-4deg)}}
+
+/* header */
+header{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:26px;height:26px}
+.logo .dot{transform-box:fill-box;transform-origin:center;animation:breathe 5s var(--ease) infinite}
+@keyframes breathe{50%{transform:scale(.8);opacity:.75}}
+.logo b{font-weight:650;letter-spacing:.01em}
+.logo b span{font-weight:400;color:var(--soft)}
+header .grow{flex:1}
+
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);border:1px solid var(--line2);border-radius:99px;padding:5px 12px 5px 10px;background:rgba(255,255,255,.02);text-decoration:none}
+.pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:0}
+[data-state="up"] .pulse{background:var(--green)}
+[data-state="up"] .pulse::after{animation:ping 2.4s var(--ease) infinite}
+[data-state="degraded"] .pulse,[data-state="maintenance"] .pulse{background:var(--amber)}
+[data-state="down"] .pulse{background:var(--red)}
+@keyframes ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.8);opacity:0}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 6px 0 18px;border-radius:99px;font-family:inherit;font-weight:600;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:#f2f2f2;color:#0b0c0c}
+.btn.main:hover{background:#fff}
+.btn.main i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0b0c0c;color:#f2f2f2;font-style:normal;transition:transform .35s var(--spring)}
+.btn.main:hover i{transform:translateX(3px)}
+.btn.ghost{padding:0 18px;border-color:var(--line2);color:var(--ink);background:transparent}
+.btn.ghost:hover{border-color:rgba(255,255,255,.28)}
+header .btn{min-height:36px;font-size:14px}
+header .btn.main i{width:26px;height:26px}
+
+/* hero */
+.hero{position:relative;z-index:1;text-align:center;padding:72px 0 40px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);border:1px solid var(--line2);border-radius:99px;padding:4px 12px}
+.tag b{width:6px;height:6px;border-radius:50%;background:var(--green)}
+h1{font-weight:300;font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-.025em;margin:22px auto 18px;max-width:14ch}
+h1 .w{display:inline-block;animation:letter .9s var(--ease) both;animation-delay:calc(var(--i) * 90ms + 150ms)}
+@keyframes letter{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.lead{max-width:560px;margin:0 auto;color:var(--soft);font-size:17px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 18px}
+.facts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.facts span{display:inline-flex;align-items:center;gap:7px}
+.facts span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--muted)}
+
+/* reveal as you scroll: up, fade in, un-blur */
+.rv{opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+section{position:relative;z-index:1;padding:56px 0}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h2{font-weight:300;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+h3{font-weight:500;font-size:17px;margin:14px 0 6px}
+
+/* thin-line grid with a soft light under the pointer */
+.grid{position:relative;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:28px;--x:-500px;--y:-500px}
+.grid::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--x) var(--y),rgba(143,199,159,.07),transparent 70%)}
+.cell{position:relative;padding:28px 26px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cell p{margin:0;color:var(--muted);font-size:15px;max-width:40ch}
+.ico{width:34px;height:34px;color:var(--soft)}
+.ico path,.ico rect,.ico circle,.ico polyline{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.rv .draw{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.4s var(--ease) .25s}
+.rv.in .draw{stroke-dashoffset:0}
+
+/* slow word band */
+.band{position:relative;z-index:1;overflow:hidden;padding:30px 0;border-block:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.band div{display:flex;width:max-content;animation:slide 60s linear infinite}
+.band span{font-weight:300;font-size:clamp(40px,7vw,84px);letter-spacing:-.03em;white-space:nowrap;padding-right:.3em;background:linear-gradient(90deg,#9fbfa8,#5f6662);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.55}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* steps, with a line that fills as you scroll */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;padding-top:30px}
+.steps::before,.steps::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line2)}
+.steps::after{background:var(--green);opacity:.6;right:auto;width:var(--p,0%)}
+.step{position:relative}
+.step .n{position:absolute;top:-36px;left:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);transition:border-color .4s,background .4s}
+.step.on .n{border-color:var(--green);background:var(--green)}
+.step small{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{position:relative;padding:9px 0 9px 26px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.card li:first-child{border-top:0}
+.card li svg{position:absolute;left:0;top:13px;width:14px;height:14px}
+.card li svg path{fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s var(--ease);transition-delay:calc(var(--d,0) * 120ms + .3s)}
+.card.in li svg path{stroke-dashoffset:0}
+
+/* form */
+form{display:grid;gap:16px}
 label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
-input{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);padding:8px 2px;outline:none}
-input:focus{border-color:var(--mint)}
-button{justify-self:start;font:inherit;font-weight:600;font-size:15px;min-height:42px;padding:0 18px;border-radius:99px;border:1px solid var(--lime);background:var(--lime);color:#0d1a05;cursor:pointer}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-#err{color:#ff9a9a;font-size:14px;min-height:1em;margin:0}
-footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
-@media (max-width:620px){.two{grid-template-columns:1fr}}
+input{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--line2);padding:9px 2px;outline:none;transition:border-color .2s}
+input:focus{border-color:var(--soft)}
+#err{color:var(--red);font-size:14px;min-height:1em;margin:0}
+:focus-visible{outline:2px solid var(--soft);outline-offset:3px;border-radius:6px}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);transition:transform .3s var(--spring)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:10px 0 0;font-size:15px;max-width:62ch}
+
+/* site status */
+.state{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.state .big{font-weight:300;font-size:34px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.state .big .pulse{width:10px;height:10px}
+.state .when{font-size:13px;color:var(--muted)}
+
+footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:720px){
+  .grid,.two,.steps{grid-template-columns:1fr}
+  .steps{gap:30px;padding-top:0;padding-left:28px}
+  .steps::before,.steps::after{top:0;bottom:0;left:6px;right:auto;width:1px;height:auto}
+  .steps::after{bottom:auto;height:var(--p,0%)}
+  .step .n{top:4px;left:-28px}
+  header .btn{display:none}
+  .hero{padding-top:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none;filter:none}
+  .rv .draw,.card li svg path{stroke-dashoffset:0}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+<div class="beam" aria-hidden="true">
+  <span class="drift" style="left:12%;top:220px">71.42</span>
+  <span class="drift" style="left:80%;top:180px;animation-delay:-4s">R2</span>
+  <span class="drift" style="left:18%;top:430px;animation-delay:-7s">68.9 → 69.3</span>
+  <span class="drift" style="left:74%;top:410px;animation-delay:-2s">#184</span>
+  <span class="drift" style="left:47%;top:110px;animation-delay:-9s">Σ</span>
+</div>
+
 <div class="wrap">
   <header>
-    <svg viewBox="0 0 110 106" aria-hidden="true"><path d="M18 88 V50 a11 11 0 0 1 22 0 V88 M40 50 a11 11 0 0 1 22 0 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 V94" fill="none" stroke="#eef3f0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="20" r="7" fill="#c8f56a"/></svg>
-    <b>merit<span style="font-weight:500">NAMA</span></b>
+    <a class="logo" href="#top" aria-label="meritNAMA">
+      <svg viewBox="0 0 110 106" aria-hidden="true"><path d="M18 88 V50 a11 11 0 0 1 22 0 V88 M40 50 a11 11 0 0 1 22 0 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 V94" fill="none" stroke="#ececec" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle class="dot" cx="80" cy="20" r="7" fill="#8fc79f"/></svg>
+      <b>merit<span>NAMA</span></b>
+    </a>
+    <span class="grow"></span>
+    <a class="status" href="#status" id="pill" data-state="unknown"><span class="pulse"></span><span id="pillText">Checking status</span></a>
+    <a class="btn main" href="#ask">Ask to join <i>→</i></a>
   </header>
 
-  <main>
-    <span class="tag">Members only · by request</span>
-    <h1>Your merit record, in one place</h1>
-    <p class="muted">A small, independent space for doctors applying for postgraduate training. It reads PHF's published lists, shows you your own record, and gives a rough estimate for the next list. It is not official, and the estimates can be wrong.</p>
-
-    <div class="two">
-      <section class="card">
-        <h2>What's inside</h2>
-        <ul>
-          <li>PHF's published merit lists, as PHF published them</li>
-          <li>Your own merit, your place, and your choices against past closing merits</li>
-          <li>An estimate of the next list: a guess from published data, not a result</li>
-        </ul>
-      </section>
-      <section class="card">
-        <h2>What others see</h2>
-        <ul>
-          <li>PHF's lists are public, names included, exactly as PHF shows them</li>
-          <li>Beyond those, your initials and applicant ID, unless you choose to show your name</li>
-          <li>Not your college, house job or choices, unless you share your choices</li>
-          <li>You can hide your name or PMDC number at any time</li>
-        </ul>
-      </section>
+  <main id="top">
+    <div class="hero">
+      <span class="tag"><b></b>Members only · by request</span>
+      <h1 aria-label="Your merit record, in one place"><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">merit</span> <span class="w" style="--i:2">record,</span> <span class="w" style="--i:3">in</span> <span class="w" style="--i:4">one</span> <span class="w" style="--i:5">place</span></h1>
+      <p class="lead rv" style="--d:6">A small, independent space for doctors applying for postgraduate training. It reads PHF's published lists, shows you your own record, and gives a rough estimate for the next list.</p>
+      <div class="cta rv" style="--d:8">
+        <a class="btn main" href="#ask">Ask to join <i>→</i></a>
+        <a class="btn ghost" href="#how">How joining works</a>
+      </div>
+      <div class="facts rv" style="--d:10"><span>Independent</span><span>Not official</span><span>Estimates can be wrong</span></div>
     </div>
 
-    <section aria-labelledby="ask">
-      <h2 id="ask">Ask to join</h2>
-      <p class="muted">A person checks each request against the published lists. If it is approved, you get one email.</p>
-      <form id="form" novalidate>
+    <section aria-labelledby="inside">
+      <p class="kicker rv">What's inside</p>
+      <h2 id="inside" class="rv" style="--d:1">Four things, kept plain</h2>
+      <div class="grid" id="grid">
+        <div class="cell rv" style="--d:1">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect class="draw" x="6" y="4" width="20" height="24" rx="3"/><path class="draw" d="M11 11h10M11 16h10M11 21h6"/></svg>
+          <h3>PHF's lists, as published</h3>
+          <p>Merit lists and notices exactly as PHF put them out. Names included, nothing changed.</p>
+        </div>
+        <div class="cell rv" style="--d:2">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="draw" cx="16" cy="11" r="5"/><path class="draw" d="M6 27c1.5-5 5.5-8 10-8s8.5 3 10 8"/></svg>
+          <h3>Your own record</h3>
+          <p>Your merit, your place, and your choices next to past closing merits.</p>
+        </div>
+        <div class="cell rv" style="--d:3">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><polyline class="draw" points="4,24 11,17 16,20 27,8"/><path class="draw" d="M21 8h6v6"/></svg>
+          <h3>An estimate, clearly a guess</h3>
+          <p>A rough idea of the next list, worked out from published data. Not a result.</p>
+        </div>
+        <div class="cell rv" style="--d:4">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="draw" d="M5 8h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-5 4v-4H5z"/><path class="draw" d="M24 13h3v10h-3v3l-4-3"/></svg>
+          <h3>Rooms for your induction</h3>
+          <p>Group chats for your induction and the specialities you chose. Questions can be answered and marked.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="band" aria-hidden="true"><div>
+  <span>merit lists · closing merits · your choices · rounds ·</span><span>merit lists · closing merits · your choices · rounds ·</span>
+</div></div>
+
+<div class="wrap">
+  <section id="how" aria-labelledby="howh">
+    <p class="kicker rv">How joining works</p>
+    <h2 id="howh" class="rv" style="--d:1">Three steps, one person in the loop</h2>
+    <div class="steps" id="steps">
+      <div class="step rv" style="--d:1"><span class="n"></span><small>Step 1</small><h3>You ask</h3><p>Send your email and applicant ID below. It opens your email app; nothing is stored here.</p></div>
+      <div class="step rv" style="--d:2"><span class="n"></span><small>Step 2</small><h3>A person checks</h3><p>Each request is checked by hand against PHF's published lists.</p></div>
+      <div class="step rv" style="--d:3"><span class="n"></span><small>Step 3</small><h3>One email</h3><p>If approved, you get a sign-in link by email. You set a PIN the first time.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="see">
+    <p class="kicker rv">Privacy</p>
+    <h2 id="see" class="rv" style="--d:1">What others see</h2>
+    <div class="two">
+      <div class="card rv" style="--d:1">
+        <ul>
+          <li style="--d:0"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg>PHF's lists are public, names included, exactly as PHF shows them</li>
+          <li style="--d:1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg>Beyond those, your initials and applicant ID, unless you choose to show your name</li>
+        </ul>
+      </div>
+      <div class="card rv" style="--d:2">
+        <ul>
+          <li style="--d:0"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg>Not your college, house job or choices, unless you share your choices</li>
+          <li style="--d:1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg>You can hide your name or PMDC number at any time</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="ask" aria-labelledby="askh">
+    <div class="two">
+      <div class="rv">
+        <p class="kicker">Ask to join</p>
+        <h2 id="askh">Write the request</h2>
+        <p class="muted">A person checks each request against the published lists. If it is approved, you get one email.</p>
+      </div>
+      <form id="form" class="card rv" style="--d:1" novalidate>
         <label>Email<input id="email" type="email" autocomplete="email" required></label>
         <label>Applicant ID<input id="aid" inputmode="numeric" autocomplete="off" required></label>
         <label>Invite code, if a member gave you one<input id="code" autocomplete="off"></label>
         <p id="err" role="alert"></p>
-        <button type="submit">Write the request</button>
-        <p class="muted" style="font-size:13px">This opens your email app with the request filled in. Nothing is stored on this page.</p>
+        <button class="btn main" type="submit" style="justify-self:start">Write the request <i>→</i></button>
+        <p class="muted" style="font-size:13px;margin:0">This opens your email app with the request filled in. Nothing is stored on this page.</p>
       </form>
-    </section>
+    </div>
+  </section>
 
-    <section aria-labelledby="faq" style="margin-top:28px">
-      <h2 id="faq">Questions</h2>
+  <section aria-labelledby="faq">
+    <p class="kicker rv">Questions</p>
+    <h2 id="faq" class="rv" style="--d:1">Before you ask</h2>
+    <div class="rv" style="--d:2">
       <details><summary>Is this official?</summary><p>No. meritNAMA is independent and unofficial. PHF's own notices are what count; always check them yourself.</p></details>
       <details><summary>Are the estimates right?</summary><p>Not always. They are worked out from PHF's published data and past inductions, and real lists often move differently.</p></details>
       <details><summary>Why do I have to ask?</summary><p>So only candidates are inside, and nobody's details are open to the whole internet.</p></details>
       <details><summary>Is there a fee?</summary><p>Any fee is shown inside before you pay anything. Nothing is charged on this page.</p></details>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer>meritNAMA · independent and unofficial</footer>
+  <section id="status" aria-labelledby="stath">
+    <p class="kicker rv">Site status</p>
+    <div class="card rv" style="--d:1">
+      <div class="state" id="state" data-state="unknown">
+        <h2 id="stath" class="big" style="margin:0"><span class="pulse"></span><span id="stateText">Checking</span></h2>
+        <span class="when" id="stateWhen"></span>
+      </div>
+      <p class="muted" id="stateNote" style="margin:12px 0 0;font-size:14px">The members' site is private, so this page cannot check it live. The team updates this note, so it can be a little behind.</p>
+    </div>
+  </section>
+
+  <footer><span>meritNAMA · independent and unofficial</span><span>Not connected to PHF</span></footer>
 </div>
+
 <script>
 const CONTACT = "namamerit@gmail.com";
 const $ = (s) => document.querySelector(s);
+
+// Join request: opens the visitor's own email app.
 $("#form").addEventListener("submit", (e) => {
   e.preventDefault();
   const email = $("#email").value.trim(), aid = $("#aid").value.trim(), code = $("#code").value.trim().toUpperCase();
@@ -107,6 +312,43 @@ $("#form").addEventListener("submit", (e) => {
   const body = `Please let me join meritNAMA.\n\nEmail: ${email}\nApplicant ID: ${aid}\nInvite code: ${code || "none"}\n`;
   location.href = `mailto:${CONTACT}?subject=${encodeURIComponent("Join meritNAMA")}&body=${encodeURIComponent(body)}`;
 });
+
+// Site status, read from status.json next to this page.
+const WORDS = { up: "Up", degraded: "Slow or partly down", down: "Down", maintenance: "Under maintenance", unknown: "Not known" };
+function ago(iso) {
+  const t = Date.parse(iso); if (!t) return "";
+  const m = Math.round((Date.now() - t) / 60000);
+  const rel = m < 2 ? "just now" : m < 60 ? `${m} minutes ago` : m < 2880 ? `${Math.round(m / 60)} hours ago` : `${Math.round(m / 1440)} days ago`;
+  return `Checked ${rel} · ${new Date(t).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`;
+}
+function show(s) {
+  const state = Object.hasOwn(WORDS, s.state) ? s.state : "unknown";
+  for (const el of [$("#pill"), $("#state")]) el.dataset.state = state;
+  $("#pillText").textContent = `Members' site: ${WORDS[state].toLowerCase()}`;
+  $("#stateText").textContent = WORDS[state];
+  $("#stateWhen").textContent = s.checked ? ago(s.checked) : "";
+  if (typeof s.note === "string" && s.note) $("#stateNote").textContent = s.note;
+}
+fetch("status.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : Promise.reject()).then(show).catch(() => show({ state: "unknown" }));
+
+// Reveal on scroll.
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+// Soft light under the pointer on the grid.
+const grid = $("#grid");
+grid.addEventListener("pointermove", (e) => { const r = grid.getBoundingClientRect(); grid.style.setProperty("--x", `${e.clientX - r.left}px`); grid.style.setProperty("--y", `${e.clientY - r.top}px`); });
+grid.addEventListener("pointerleave", () => { grid.style.setProperty("--x", "-500px"); grid.style.setProperty("--y", "-500px"); });
+
+// The steps line fills as the section scrolls past.
+const steps = $("#steps"), stepEls = [...steps.querySelectorAll(".step")];
+function fill() {
+  const r = steps.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (r.height + vh * 0.25)));
+  steps.style.setProperty("--p", `${Math.round(p * 100)}%`);
+  stepEls.forEach((el, i) => el.classList.toggle("on", p >= i / stepEls.length + 0.02));
+}
+addEventListener("scroll", fill, { passive: true }); fill();
 </script>
 </body>
 </html>
