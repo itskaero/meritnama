@@ -1,15 +1,19 @@
 # meritNAMA
 
-The public information page: one static file (`index.html`), served by GitHub Pages. It has no address of the members-only site; a join request opens an email to the team.
+The public information page: one static file (`index.html`), served by GitHub Pages. A join request opens an email to the team.
 
-## Site status
+## Where meritNAMA is (status)
 
-The page shows the members' site status from `status.json`. Because the members' site is private, GitHub cannot check it, so the status is updated from the team's side:
+The page shows two things, in the header pill and a small dialog:
+
+- **Public, meritnama.online**: checked live from each visitor's browser (`https://meritnama.online/api/health`). It shows "Open" only when that answers. The app must allow this page to read it: set `PUBLIC_SITE_ORIGIN=https://itskaero.github.io` in the app's settings when it goes public.
+- **Private, over Tailscale**: the browser can't see inside, so the page shows the team's last check from `status.json` (fresh if under 30 minutes old), or just "Members only".
+
+To update the private check:
 
 ```sh
-MN_HEALTH_URL=<health address> node tools/status.mjs   # check the site and write status.json
-node tools/status.mjs maintenance "Back by 10 pm"      # or set it by hand
+MN_HEALTH_URL=<private health address> node tools/status.mjs   # check and write status.json
 git add status.json && git commit -m "Status" && git push
 ```
 
-States: `up`, `degraded`, `down`, `maintenance`. The health address is never stored here.
+The private address is never stored here.

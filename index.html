@@ -50,6 +50,9 @@ header .grow{flex:1}
 [data-state="up"] .pulse::after{animation:ping 2.4s var(--ease) infinite}
 [data-state="degraded"] .pulse,[data-state="maintenance"] .pulse{background:var(--amber)}
 [data-state="down"] .pulse{background:var(--red)}
+[data-state="private"] .pulse{background:var(--teal2)}
+[data-state="checking"] .pulse{background:var(--muted);animation:breathe 1.6s var(--ease) infinite}
+button.status{font-family:inherit;cursor:pointer}
 @keyframes ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.8);opacity:0}}
 
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 6px 0 18px;border-radius:99px;font-family:inherit;font-weight:600;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s}
@@ -150,6 +153,27 @@ summary::after{content:"+";color:var(--muted);transition:transform .3s var(--spr
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);margin:10px 0 0;font-size:15px;max-width:62ch}
 
+/* where it is: public (live check) and private (Tailscale) */
+.where{display:grid}
+.where .row{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.where .row:first-child{border-top:0;padding-top:2px}
+.where .row:last-child{padding-bottom:2px}
+.where .pulse{grid-row:1 / span 2;align-self:start;margin-top:8px}
+.where b{font-weight:500;font-size:16px}
+.where b small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+.where b a{color:var(--teal2);text-decoration:none}
+.where b a:hover{text-decoration:underline}
+.where .st{font-size:14px;color:var(--soft);text-align:right}
+.where p{grid-column:2 / span 2;margin:0;font-size:13.5px;color:var(--muted);max-width:60ch}
+dialog{width:min(520px,calc(100vw - 32px));padding:22px 24px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(17,19,18,.88);color:var(--ink);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+dialog::backdrop{background:rgba(5,6,6,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog[open]{animation:dlg .35s var(--spring)}
+@keyframes dlg{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dlg-head h2{font-size:22px;margin:0}
+.x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--soft);font:400 20px/1 inherit;font-family:inherit;cursor:pointer}
+.dlg-foot{font-size:13px;margin:14px 0 0}
+
 /* site status */
 .state{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .state .big{font-weight:300;font-size:34px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
@@ -193,7 +217,7 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
       <b>merit<span>NAMA</span></b>
     </a>
     <span class="grow"></span>
-    <a class="status" href="#status" id="pill" data-state="unknown"><span class="pulse"></span><span id="pillText">Checking status</span></a>
+    <button type="button" class="status" id="pill" data-state="checking" aria-haspopup="dialog"><span class="pulse"></span><span id="pillText">Checking…</span></button>
     <a class="btn main" href="#ask">Ask to join <i>→</i></a>
   </header>
 
@@ -312,14 +336,17 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
 
   <section id="status" aria-labelledby="stath">
     <p class="kicker rv">Site status</p>
-    <div class="card rv" style="--d:1">
-      <div class="state" id="state" data-state="unknown">
-        <h2 id="stath" class="big" style="margin:0"><span class="pulse"></span><span id="stateText">Checking</span></h2>
-        <span class="when" id="stateWhen"></span>
-      </div>
-      <p class="muted" id="stateNote" style="margin:12px 0 0;font-size:14px">The members' site is private, so this page cannot check it live. The team updates this note, so it can be a little behind.</p>
-    </div>
+    <h2 id="stath" class="rv" style="--d:1">Where meritNAMA is</h2>
+    <div class="card rv" style="--d:2"><div class="where" data-rows></div></div>
   </section>
+
+  <dialog id="whereDlg" aria-labelledby="whereTitle">
+    <form method="dialog">
+      <div class="dlg-head"><h2 id="whereTitle">Where meritNAMA is</h2><button class="x" aria-label="Close">×</button></div>
+      <div class="where" data-rows></div>
+      <p class="muted dlg-foot" id="dlgFoot">It is private for now. If it opens to everyone, it will be at meritnama.online, and this page shows that live.</p>
+    </form>
+  </dialog>
 
   <footer><span>meritNAMA · independent and unofficial</span><span>Not connected to PHF</span></footer>
 </div>
@@ -359,23 +386,46 @@ $("#form").addEventListener("submit", (e) => {
   }, 2600);
 })();
 
-// Site status, read from status.json next to this page.
+// Where it is. Public: checked live from this browser at meritnama.online. Private (Tailscale):
+// this page can't see inside, so it shows the team's last check from status.json, if recent.
+const PUBLIC = "https://meritnama.online";
 const WORDS = { up: "Up", degraded: "Slow or partly down", down: "Down", maintenance: "Under maintenance", unknown: "Not known" };
+const FRESH_MIN = 30;
+const where = { pub: "checking", priv: null };
 function ago(iso) {
   const t = Date.parse(iso); if (!t) return "";
   const m = Math.round((Date.now() - t) / 60000);
   const rel = m < 2 ? "just now" : m < 60 ? `${m} minutes ago` : m < 2880 ? `${Math.round(m / 60)} hours ago` : `${Math.round(m / 1440)} days ago`;
   return `Checked ${rel} · ${new Date(t).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}`;
 }
-function show(s) {
-  const state = Object.hasOwn(WORDS, s.state) ? s.state : "unknown";
-  for (const el of [$("#pill"), $("#state")]) el.dataset.state = state;
-  $("#pillText").textContent = `Members' site: ${WORDS[state].toLowerCase()}`;
-  $("#stateText").textContent = WORDS[state];
-  $("#stateWhen").textContent = s.checked ? ago(s.checked) : "";
-  if (typeof s.note === "string" && s.note) $("#stateNote").textContent = s.note;
+function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function render() {
+  const p = where.pub, s = where.priv;
+  const pubOpen = p === "up" || p === "degraded";
+  const pubRow = `<div class="row" data-state="${p === "checking" ? "checking" : pubOpen ? p : "private"}"><span class="pulse"></span>
+    <b>Public <small>${pubOpen ? `<a href="${PUBLIC}" rel="noopener">meritnama.online</a>` : "meritnama.online"}</small></b>
+    <span class="st">${p === "checking" ? "Checking…" : p === "up" ? "Open" : p === "degraded" ? "Open, slow" : "Not open yet"}</span>
+    <p>${p === "checking" ? "Asking meritnama.online from your browser." : pubOpen ? "Checked live from your browser just now." : "Not reachable from the open internet right now. That is on purpose while it is private."}</p></div>`;
+  const age = s && Date.parse(s.checked) ? (Date.now() - Date.parse(s.checked)) / 60000 : Infinity;
+  const fresh = age <= FRESH_MIN, st = s && Object.hasOwn(WORDS, s.state) ? s.state : "unknown";
+  const privRow = `<div class="row" data-state="${fresh ? st : "private"}"><span class="pulse"></span>
+    <b>Private <small>over Tailscale</small></b>
+    <span class="st">${fresh ? WORDS[st] : "Members only"}</span>
+    <p>Members reach it through Tailscale, a private-network app on their phone or computer. ${fresh ? esc(ago(s.checked)) + " by the team." : s && s.checked ? `This page can't look inside; last team check: ${esc(WORDS[st].toLowerCase())}, ${esc(ago(s.checked).replace(/^Checked /, ""))}.` : "This page can't look inside it."}${s && typeof s.note === "string" && s.note ? " " + esc(s.note) : ""}</p></div>`;
+  document.querySelectorAll("[data-rows]").forEach((el) => { el.innerHTML = pubRow + privRow; });
+  const pill = $("#pill");
+  pill.dataset.state = p === "checking" ? "checking" : pubOpen ? p : "private";
+  $("#dlgFoot").textContent = pubOpen ? "It is open to everyone at meritnama.online. Members can also keep using Tailscale." : "It is private for now. If it opens to everyone, it will be at meritnama.online, and this page shows that live.";
+  $("#pillText").textContent = p === "checking" ? "Checking…" : pubOpen ? "Open at meritnama.online" : "Private for now";
 }
-fetch("status.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : Promise.reject()).then(show).catch(() => show({ state: "unknown" }));
+render();
+fetch("status.json", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((j) => { where.priv = j; render(); }).catch(() => {});
+fetch(`${PUBLIC}/api/health`, { cache: "no-store", mode: "cors", signal: AbortSignal.timeout(7000) })
+  .then((r) => r.json().catch(() => ({})).then((j) => (j.status === "ok" ? "up" : j.status === "degraded" ? "degraded" : "private")))
+  .catch(() => "private")
+  .then((st) => { where.pub = st; render(); });
+$("#pill").addEventListener("click", () => $("#whereDlg").showModal());
+$("#whereDlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
 // Reveal on scroll.
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
