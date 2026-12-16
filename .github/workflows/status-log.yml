@@ -1,7 +1,13 @@
 name: Status log
 
-# Every 15 minutes: check meritnama.online and add the result to log.json on the
+# Every 15 minutes: check both ways into meritNAMA and add the results to log.json on the
 # status-log branch (kept off main so the page is not rebuilt on every check).
+#   public  - https://meritnama.online, checked from the open internet.
+#   private - the Tailscale address. The job joins the tailnet for a moment as a tagged,
+#             short-lived device. Needs three repository secrets; until they exist the private
+#             check is skipped and the page says "Not checked":
+#               TS_OAUTH_CLIENT_ID, TS_OAUTH_SECRET  (a Tailscale OAuth client allowed tag:ci)
+#               PRIVATE_HEALTH_URL                   (e.g. http://<tailscale address>:3010/api/health)
 on:
   schedule:
     - cron: "*/15 * * * *"
@@ -17,7 +23,9 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
+    env:
+      PRIVATE_URL: ${{ secrets.PRIVATE_HEALTH_URL }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,8 +39,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check and log
-        run: node site/tools/log-status.mjs log/log.json
+      - name: Check the public address
+        run: node site/tools/log-status.mjs log/log.json public https://meritnama.online/api/health
+      - name: Join Tailscale
+        id: ts
+        if: env.PRIVATE_URL != ''
+        continue-on-error: true
+        uses: tailscale/github-action@v3
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+      # If joining failed, that is a problem with the checker, not the site: skip this round.
+      - name: Check the private address
+        if: steps.ts.outcome == 'success'
+        run: node site/tools/log-status.mjs log/log.json private "$PRIVATE_URL"
       - name: Save the log
         working-directory: log
         run: |

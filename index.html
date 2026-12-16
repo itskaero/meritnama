@@ -153,51 +153,51 @@ summary::after{content:"+";color:var(--muted);transition:transform .3s var(--spr
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);margin:10px 0 0;font-size:15px;max-width:62ch}
 
-/* is it working: one big answer, Online (green), Offline (red) or Slow (amber) */
-.big-state{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:20px;border:1px solid var(--line2);background:rgba(255,255,255,.03);transition:background .4s,border-color .4s}
-.big-state .dot{position:relative;flex:none;width:22px;height:22px;border-radius:50%;background:var(--muted)}
-.big-state .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:0}
-.big-state b{display:block;font-weight:600;font-size:clamp(30px,5vw,42px);line-height:1.05;letter-spacing:-.02em}
-.big-state p{margin:6px 0 0;font-size:15px;color:var(--soft)}
-.big-state p a{color:inherit;font-weight:600}
-.big-state[data-state="up"]{background:rgba(52,199,89,.12);border-color:rgba(52,199,89,.45)}
-.big-state[data-state="up"] .dot{background:#34c759}
-.big-state[data-state="up"] .dot::after{animation:ping 2.4s var(--ease) infinite}
-.big-state[data-state="up"] b{color:#5fe08a}
-.big-state[data-state="down"]{background:rgba(255,69,58,.12);border-color:rgba(255,69,58,.5)}
-.big-state[data-state="down"] .dot{background:#ff453a}
-.big-state[data-state="down"] b{color:#ff6b61}
-.big-state[data-state="degraded"]{background:rgba(255,159,10,.12);border-color:rgba(255,159,10,.5)}
-.big-state[data-state="degraded"] .dot{background:#ff9f0a}
-.big-state[data-state="degraded"] b{color:#ffb340}
-.big-state[data-state="checking"] .dot{animation:breathe 1.4s var(--ease) infinite}
-.status[data-state="up"]{border-color:rgba(52,199,89,.5);color:#5fe08a}
-.status[data-state="down"]{border-color:rgba(255,69,58,.55);color:#ff6b61}
-.status[data-state="degraded"]{border-color:rgba(255,159,10,.55);color:#ffb340}
-.status[data-state="up"] .pulse{background:#34c759}
-.status[data-state="down"] .pulse{background:#ff453a}
-.status[data-state="degraded"] .pulse{background:#ff9f0a}
-.status .pulse{width:9px;height:9px}
-.hist{margin-top:14px}
-.hist-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
-.hist-head b{font-weight:500;font-size:16px}
-.bars{display:grid;grid-template-columns:repeat(90,1fr);gap:2px;height:38px}
-.bars span{border-radius:3px;background:rgba(255,255,255,.08);transition:transform .2s var(--spring)}
+/* is it working: one card per way in (private over Tailscale, public at meritnama.online) */
+.svc-intro{margin:-6px 0 0;max-width:60ch}
+.svcs{display:grid;gap:14px;margin-top:24px}
+.svc{display:grid;gap:14px;transition:border-color .5s,background .5s}
+.svc-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.kind{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kind b{width:6px;height:6px;border-radius:50%;background:var(--teal2)}
+.svc h3{margin:4px 0 0;font-weight:400;font-size:24px;letter-spacing:-.015em}
+.svc-state{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 13px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-weight:600;font-size:18px;line-height:1;white-space:nowrap;color:var(--soft);transition:color .4s,background .4s,border-color .4s}
+.svc-state .pulse{width:10px;height:10px}
+[data-state="up"] > .svc-head .svc-state{color:var(--green);border-color:rgba(143,199,159,.38);background:rgba(143,199,159,.1)}
+[data-state="down"] > .svc-head .svc-state{color:var(--red);border-color:rgba(217,140,140,.42);background:rgba(217,140,140,.1)}
+[data-state="degraded"] > .svc-head .svc-state{color:var(--amber);border-color:rgba(216,181,106,.42);background:rgba(216,181,106,.1)}
+.svc[data-state="up"]{border-color:rgba(143,199,159,.18)}
+.svc[data-state="down"]{border-color:rgba(217,140,140,.24);background:linear-gradient(180deg,rgba(217,140,140,.05),transparent 60%),var(--card)}
+.svc[data-state="degraded"]{border-color:rgba(216,181,106,.24)}
+.svc-info{margin:0;color:var(--soft);font-size:14.5px;max-width:64ch}
+.svc-when{margin:0;font-size:13px}
+.svc-when a{color:var(--soft)}
+.bars{display:grid;grid-template-columns:repeat(90,1fr);gap:2px;height:34px}
+.bars span{border-radius:3px;background:rgba(255,255,255,.07);transform-origin:bottom;transition:transform .2s var(--spring)}
 .bars span:hover{transform:scaleY(1.12)}
-.bars .g{background:#34c759}.bars .a{background:#ff9f0a}.bars .r{background:#ff453a}
-.bars-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;margin-top:8px}
-.legend{display:inline-flex;gap:6px 10px;align-items:center;flex-wrap:wrap}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:-4px;background:rgba(255,255,255,.12)}
-.legend .g{background:#34c759}.legend .a{background:#ff9f0a}.legend .r{background:#ff453a}
-.ev-title{display:block;font-weight:500;font-size:16px;margin:22px 0 6px}
+.bars .g,.legend .g{background:var(--green)}.bars .a,.legend .a{background:var(--amber)}.bars .r,.legend .r{background:var(--red)}
+.bars-foot{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-top:-6px}
+.hist{margin-top:14px}
+.hist-head{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:6px}
+.hist-head b{font-weight:500;font-size:16px}
+.legend{display:inline-flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:-4px;background:rgba(255,255,255,.1)}
 .events{list-style:none;margin:0;padding:0}
-.events li{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.events li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
 .events li:first-child{border-top:0}
-.events .tag2{flex:none;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
-.events .up{background:rgba(52,199,89,.15);color:#5fe08a}.events .down{background:rgba(255,69,58,.15);color:#ff6b61}.events .slow{background:rgba(255,159,10,.15);color:#ffb340}
+.events .tag2{flex:none;min-width:64px;text-align:center;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid transparent}
+.events .up{color:var(--green);background:rgba(143,199,159,.1);border-color:rgba(143,199,159,.28)}
+.events .down{color:var(--red);background:rgba(217,140,140,.1);border-color:rgba(217,140,140,.3)}
+.events .slow{color:var(--amber);background:rgba(216,181,106,.1);border-color:rgba(216,181,106,.3)}
 .events time{color:var(--muted);margin-left:auto;font-size:13px;white-space:nowrap}
-.hist-note{font-size:12.5px;margin:14px 0 0}
-@media (max-width:720px){.bars{gap:1px;height:32px}.bars span{border-radius:2px}}
+.hist-note{font-size:12.5px;margin:12px 0 0}
+.status .pp{display:inline-flex;align-items:center;gap:6px}
+.status .pp + .pp{padding-left:10px;border-left:1px solid var(--line2)}
+.svc.mini{padding:16px 18px;gap:8px;margin-top:10px}
+.svc.mini h3{font-size:18px}
+.svc.mini .svc-state{font-size:15px;padding:6px 12px 6px 11px}
+.svc.mini .svc-info{font-size:13.5px}
+@media (max-width:720px){.bars{gap:1px;height:30px}.bars span{border-radius:2px}.svc h3{font-size:21px}.events time{font-size:12px}}
 dialog{width:min(520px,calc(100vw - 32px));padding:22px 24px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(17,19,18,.88);color:var(--ink);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
 dialog::backdrop{background:rgba(5,6,6,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 dialog[open]{animation:dlg .35s var(--spring)}
@@ -207,11 +207,6 @@ dialog[open]{animation:dlg .35s var(--spring)}
 .x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--soft);font:400 20px/1 inherit;font-family:inherit;cursor:pointer}
 .dlg-foot{font-size:13px;margin:14px 0 0}
 
-/* site status */
-.state{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.state .big{font-weight:300;font-size:34px;letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
-.state .big .pulse{width:10px;height:10px}
-.state .when{font-size:13px;color:var(--muted)}
 
 footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
 
@@ -250,7 +245,7 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
       <b>merit<span>NAMA</span></b>
     </a>
     <span class="grow"></span>
-    <button type="button" class="status" id="pill" data-state="checking" aria-haspopup="dialog"><span class="pulse"></span><span id="pillText">Checking…</span></button>
+    <button type="button" class="status" id="pill" aria-haspopup="dialog" aria-label="Site status"><span class="pp" data-svc="private" data-state="checking"><span class="pulse"></span>Private</span><span class="pp" data-svc="public" data-state="checking"><span class="pulse"></span>Public</span></button>
     <a class="btn main" href="#ask">Ask to join <i>→</i></a>
   </header>
 
@@ -370,22 +365,44 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
   <section id="status" aria-labelledby="stath">
     <p class="kicker rv">Site status</p>
     <h2 id="stath" class="rv" style="--d:1">Is meritNAMA working?</h2>
-    <div class="rv" style="--d:2"><div class="big-state" data-big data-state="checking"><span class="dot"></span><div><b>Checking…</b><p></p></div></div></div>
-    <div class="card hist rv" style="--d:3" id="hist">
-      <div class="hist-head"><b>Last 90 days</b><span id="uptime" class="muted"></span></div>
-      <div class="bars" id="bars" role="img" aria-label="Daily status for the last 90 days"></div>
-      <div class="bars-foot muted"><span>90 days ago</span><span class="legend"><i class="g"></i>Online <i class="a"></i>Partly <i class="r"></i>Offline <i class="n"></i>No data</span><span>Today</span></div>
-      <b class="ev-title">Recent changes</b>
+    <p class="muted svc-intro rv" style="--d:2">There are two ways in, and each is checked on its own.</p>
+    <div class="svcs">
+      <article class="card svc rv" style="--d:2" data-svc="private" data-state="checking">
+        <div class="svc-head"><div><span class="kind"><b></b>Private</span><h3>Tailscale</h3></div><span class="svc-state"><span class="pulse"></span><span class="word">Checking…</span></span></div>
+        <p class="svc-info">Members only. It opens through Tailscale, a free app that links a member's phone or computer to meritNAMA privately. Without it, this way in can't be reached.</p>
+        <div class="bars" role="img" aria-label="Tailscale: daily status for the last 90 days"></div>
+        <div class="bars-foot muted"><span>90 days ago</span><span class="pct"></span><span>Today</span></div>
+        <p class="svc-when muted"></p>
+      </article>
+      <article class="card svc rv" style="--d:3" data-svc="public" data-state="checking">
+        <div class="svc-head"><div><span class="kind"><b></b>Public</span><h3>meritnama.online</h3></div><span class="svc-state"><span class="pulse"></span><span class="word">Checking…</span></span></div>
+        <p class="svc-info">Open to everyone, worldwide, in any browser. No app needed.</p>
+        <div class="bars" role="img" aria-label="meritnama.online: daily status for the last 90 days"></div>
+        <div class="bars-foot muted"><span>90 days ago</span><span class="pct"></span><span>Today</span></div>
+        <p class="svc-when muted"></p>
+      </article>
+    </div>
+    <div class="card hist rv" style="--d:4">
+      <div class="hist-head"><b>Recent changes</b><span class="legend muted"><i class="g"></i>Online <i class="a"></i>Partly <i class="r"></i>Offline <i class="n"></i>No data</span></div>
       <ul class="events" id="events"><li class="muted">Loading…</li></ul>
-      <p class="muted hist-note">Checked every 15 minutes from the internet. Times are in your own time zone.</p>
+      <p class="muted hist-note">Each way in is checked every 15 minutes. Times are in your own time zone.</p>
     </div>
   </section>
 
   <dialog id="whereDlg" aria-labelledby="whereTitle">
     <form method="dialog">
       <div class="dlg-head"><h2 id="whereTitle">Is meritNAMA working?</h2><button class="x" aria-label="Close">×</button></div>
-      <div class="big-state" data-big data-state="checking"><span class="dot"></span><div><b>Checking…</b><p></p></div></div>
-      <p class="muted dlg-foot">Checked live from your device just now.</p>
+      <article class="card svc mini" data-svc="private" data-state="checking">
+        <div class="svc-head"><div><span class="kind"><b></b>Private</span><h3>Tailscale</h3></div><span class="svc-state"><span class="pulse"></span><span class="word">Checking…</span></span></div>
+        <p class="svc-info">Members only. It opens through Tailscale, a free app that links a member's phone or computer to meritNAMA privately. Without it, this way in can't be reached.</p>
+        <p class="svc-when muted"></p>
+      </article>
+      <article class="card svc mini" data-svc="public" data-state="checking">
+        <div class="svc-head"><div><span class="kind"><b></b>Public</span><h3>meritnama.online</h3></div><span class="svc-state"><span class="pulse"></span><span class="word">Checking…</span></span></div>
+        <p class="svc-info">Open to everyone, worldwide, in any browser. No app needed.</p>
+        <p class="svc-when muted"></p>
+      </article>
+      <p class="muted dlg-foot"><a href="#status">Last 90 days and recent changes</a></p>
     </form>
   </dialog>
 
@@ -427,52 +444,69 @@ $("#form").addEventListener("submit", (e) => {
   }, 2600);
 })();
 
-// Is it working? Each visitor's device asks meritnama.online's health check live.
+// Is it working? Two ways in. Public: this device asks meritnama.online live. Private (Tailscale):
+// outsiders can't reach it, so the page shows the latest check made from inside the members' network.
+// Both are also checked every 15 minutes by a scheduled job that keeps log.json on the status-log branch.
 const SITE = "https://meritnama.online";
-const SAY = {
-  checking: ["Checking…", "Asking meritnama.online."],
-  up: ["Online", `meritnama.online is working. <a href="${SITE}" rel="noopener">Open it</a>`],
-  degraded: ["Slow", "meritnama.online is up but having trouble. Try again in a little while."],
-  down: ["Offline", "meritnama.online can't be reached right now."],
-};
-function showState(st) {
-  document.querySelectorAll("[data-big]").forEach((el) => { el.dataset.state = st; el.querySelector("b").textContent = SAY[st][0]; el.querySelector("p").innerHTML = SAY[st][1]; });
-  $("#pill").dataset.state = st;
-  $("#pillText").textContent = SAY[st][0];
+const LOG = "https://raw.githubusercontent.com/itskaero/meritNAMA/status-log/log.json";
+const NAME = { private: "Tailscale", public: "meritnama.online" };
+const WORD = { checking: "Checking…", up: "Online", degraded: "Slow", down: "Offline", unknown: "Not checked" };
+const fromLog = (st) => (st === "up" ? "up" : st === "slow" ? "degraded" : "down");
+function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function ago(iso) {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
 }
-showState("checking");
+function paint(id, state, when) {
+  document.querySelectorAll(`[data-svc="${id}"]`).forEach((el) => {
+    el.dataset.state = state;
+    const w = el.querySelector(".word"); if (w) w.textContent = WORD[state];
+    const n = el.querySelector(".svc-when"); if (n) n.innerHTML = when;
+    if (el.classList.contains("pp")) el.title = `${el.textContent}: ${WORD[state]}`;
+  });
+  $("#pill").setAttribute("aria-label", `Site status. Private: ${$('.pp[data-svc="private"]').dataset.state === "checking" ? "checking" : WORD[$('.pp[data-svc="private"]').dataset.state]}. Public: ${WORD[$('.pp[data-svc="public"]').dataset.state]}.`);
+}
 fetch(`${SITE}/api/health`, { cache: "no-store", mode: "cors", signal: AbortSignal.timeout(7000) })
   .then((r) => r.json().catch(() => ({})).then((j) => (j.status === "ok" ? "up" : j.status === "degraded" ? "degraded" : "down")))
   .catch(() => "down")
-  .then(showState);
-// Status history, kept by the scheduled check on the status-log branch.
-const LOG = "https://raw.githubusercontent.com/itskaero/meritNAMA/status-log/log.json";
-function drawHistory(log) {
-  const days = log && log.days ? log.days : {};
+  .then((st) => paint("public", st, "Checked live from your device just now." + (st === "up" ? ` <a href="${SITE}" rel="noopener">Open it</a>` : "")));
+
+function drawBars(id, days) {
   const bars = [], today = new Date();
   let checks = 0, up = 0;
   for (let i = 89; i >= 0; i--) {
     const d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - i));
-    const key = d.toISOString().slice(0, 10), v = days[key];
+    const key = d.toISOString().slice(0, 10), v = days && days[key];
     const label = d.toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" });
     if (!v || !v.checks) { bars.push(`<span title="${label}: no data"></span>`); continue; }
     checks += v.checks; up += v.up;
     const pct = v.up / v.checks, cls = pct >= 0.99 ? "g" : pct > 0 || v.slow ? "a" : "r";
     bars.push(`<span class="${cls}" title="${label}: online ${Math.round(pct * 100)}% of checks"></span>`);
   }
-  $("#bars").innerHTML = bars.join("");
-  $("#uptime").textContent = checks ? `${(100 * up / checks).toFixed(2)}% online` : "No checks yet";
-  const words = { up: ["Online", "Back online"], down: ["Offline", "Went offline"], slow: ["Slow", "Became slow"] };
-  const ev = (log && log.events ? log.events : []).slice(0, 10);
+  const card = $(`.svc[data-svc="${id}"] .bars`).parentNode;
+  card.querySelector(".bars").innerHTML = bars.join("");
+  card.querySelector(".pct").textContent = checks ? `${(100 * up / checks).toFixed(2)}% online` : "No checks yet";
+}
+function drawHistory(log) {
+  const sv = log ? log.services || { public: log } : {};
+  drawBars("private", sv.private && sv.private.days);
+  drawBars("public", sv.public && sv.public.days);
+  const p = sv.private && sv.private.last;
+  if (!log) paint("private", "checking", "");
+  else if (p && Date.now() - new Date(p.at) < 45 * 60000) paint("private", fromLog(p.state), `Checked ${esc(ago(p.at))} from inside the members' network.`);
+  else if (p) paint("private", "unknown", `No recent check. The last one, ${esc(ago(p.at))}, said ${WORD[fromLog(p.state)].toLowerCase()}.`);
+  else paint("private", "unknown", "Not checked yet.");
+  const words = { up: ["Online", "is back online"], down: ["Offline", "went offline"], slow: ["Slow", "became slow"] };
+  const ev = ["private", "public"].flatMap((id) => ((sv[id] && sv[id].events) || []).map((e) => ({ ...e, id })))
+    .sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 10);
   $("#events").innerHTML = ev.length ? ev.map((e) => {
-    const w = words[e.state] || words.down;
+    const k = e.state in words ? e.state : "down", w = words[k];
     const when = new Date(e.at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-    return `<li><span class="tag2 ${e.state in words ? e.state : "down"}">${w[0]}</span><span>${e.from ? w[1] : "First check: " + w[0].toLowerCase()}</span><time datetime="${esc(e.at)}">${esc(when)}</time></li>`;
+    return `<li><span class="tag2 ${k}">${w[0]}</span><span>${NAME[e.id]} ${e.from ? w[1] : "first check: " + w[0].toLowerCase()}</span><time datetime="${esc(e.at)}">${esc(when)}</time></li>`;
   }).join("") : '<li class="muted">No changes yet.</li>';
 }
-function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 drawHistory(null);
-fetch(`${LOG}?t=${Math.floor(Date.now() / 300000)}`, { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((j) => { if (j) drawHistory(j); else $("#events").innerHTML = '<li class="muted">The log starts with the first scheduled check.</li>'; }).catch(() => { $("#events").innerHTML = '<li class="muted">Couldn\'t load the log right now.</li>'; });
+fetch(`${LOG}?t=${Math.floor(Date.now() / 300000)}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => drawHistory(j || { services: {} })).catch(() => { drawHistory({ services: {} }); paint("private", "unknown", "Couldn't load the checks right now."); $("#events").innerHTML = '<li class="muted">Couldn\'t load the log right now.</li>'; });
 
 $("#pill").addEventListener("click", () => $("#whereDlg").showModal());
 $("#whereDlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
