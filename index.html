@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0c0c">
+<title>meritNAMA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 106'%3E%3Crect width='110' height='106' rx='24' fill='%230b0c0c'/%3E%3Cpath d='M18 88 V50 a11 11 0 0 1 22 0 V88 M40 50 a11 11 0 0 1 22 0 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 V94' fill='none' stroke='%23ececec' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='80' cy='20' r='7' fill='%238cc5d2'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0c0c; --card:#111312; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --ink:#ececec; --soft:#c4c7c5; --muted:#868b88; --green:#8fc79f; --teal:#3e8fa3; --teal2:#8cc5d2; --red:#d98c8c; --amber:#d8b56a;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.4,.5,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+
+/* light from above */
+.beam{position:absolute;inset:0 0 auto 0;height:720px;pointer-events:none;overflow:hidden;z-index:0}
+.beam::before{content:"";position:absolute;left:62%;top:-220px;width:760px;height:760px;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(62,143,163,.18),rgba(62,143,163,.05) 55%,transparent 75%);filter:blur(10px)}
+.beam::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,
+  linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;
+  -webkit-mask:radial-gradient(ellipse 60% 55% at 50% 30%,#000 10%,transparent 70%);mask:radial-gradient(ellipse 60% 55% at 50% 30%,#000 10%,transparent 70%);opacity:.55}
+.drift{position:absolute;color:rgba(236,236,236,.07);font:300 15px/1 ui-monospace,Consolas,monospace;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(0,-18px,0) rotate(-4deg)}}
+
+/* header */
+header{position:relative;z-index:2;display:flex;align-items:center;gap:12px;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:26px;height:26px}
+.logo .dot{transform-box:fill-box;transform-origin:center;animation:breathe 5s var(--ease) infinite}
+@keyframes breathe{50%{transform:scale(.8);opacity:.75}}
+.logo b{font-weight:650;letter-spacing:.01em}
+.logo b span{font-weight:400;color:var(--soft)}
+header .grow{flex:1}
+.navlink{font-size:14px;color:var(--soft);text-decoration:none;padding:6px 4px;white-space:nowrap}
+.navlink:hover{color:var(--ink)}
+.vsec{position:relative;z-index:1;text-align:center;padding:64px 0 56px;border-bottom:1px solid var(--line)}
+.vsec .tag b{background:var(--amber)}
+.vsec h2.vh{font-weight:300;font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.025em;margin:22px auto 16px}
+.vsec h2.vh .w{display:inline-block;animation:letter .9s var(--ease) both;animation-delay:calc(var(--i) * 90ms + 150ms)}
+.vsec .vnum{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0 0}
+.vsec .vnum div{min-width:150px;padding:12px 18px;border:1px solid var(--line2);border-radius:16px;background:rgba(17,19,18,.6)}
+.vsec .vnum b{display:block;font-size:28px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vsec .vnum span{font-size:12.5px;color:var(--muted)}
+@media (max-width:620px){.vsec{padding:44px 0 40px}.vsec .vnum div{min-width:0;flex:1}}
+
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:6px 13px 6px 11px;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);text-decoration:none}
+.pulse{position:relative;width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:0}
+[data-state="up"] .pulse{background:var(--green)}
+[data-state="up"] .pulse::after{animation:ping 2.4s var(--ease) infinite}
+[data-state="degraded"] .pulse,[data-state="maintenance"] .pulse{background:var(--amber)}
+[data-state="down"] .pulse{background:var(--red)}
+[data-state="private"] .pulse{background:var(--teal2)}
+[data-state="checking"] .pulse{background:var(--muted);animation:breathe 1.6s var(--ease) infinite}
+button.status{font-family:inherit;cursor:pointer}
+@keyframes ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.8);opacity:0}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 6px 0 18px;border-radius:99px;font-family:inherit;font-weight:600;font-size:15px;line-height:1;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:#f2f2f2;color:#0b0c0c}
+.btn.main:hover{background:#fff}
+.btn.main i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0b0c0c;color:#f2f2f2;font-style:normal;transition:transform .35s var(--spring)}
+.btn.main:hover i{transform:translateX(3px)}
+.btn.ghost{padding:0 18px;border-color:var(--line2);color:var(--ink);background:transparent}
+.btn.ghost:hover{border-color:rgba(255,255,255,.28)}
+header .btn{min-height:36px;font-size:14px}
+header .btn.main i{width:26px;height:26px}
+
+/* hero */
+.hero{position:relative;z-index:1;text-align:center;padding:72px 0 40px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);border:1px solid var(--line2);border-radius:99px;padding:4px 12px}
+.tag b{width:6px;height:6px;border-radius:50%;background:var(--teal2)}
+h1{font-weight:300;font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-.025em;margin:22px auto 18px;max-width:14ch}
+h1 .w{display:inline-block;animation:letter .9s var(--ease) both;animation-delay:calc(var(--i) * 90ms + 150ms)}
+@keyframes letter{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.lead{max-width:560px;margin:0 auto;color:var(--soft);font-size:17px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 18px}
+.facts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.facts span{display:inline-flex;align-items:center;gap:7px}
+.facts span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--muted)}
+
+/* reveal as you scroll: up, fade in, un-blur */
+.rv{opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+section{position:relative;z-index:1;padding:56px 0}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h2{font-weight:300;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;line-height:1.1;margin:0 0 14px}
+h3{font-weight:500;font-size:17px;margin:14px 0 6px}
+
+/* thin-line grid with a soft light under the pointer */
+.grid{position:relative;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:28px;--x:-500px;--y:-500px}
+.grid::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(260px circle at var(--x) var(--y),rgba(62,143,163,.10),transparent 70%)}
+.cell{position:relative;padding:28px 26px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cell p{margin:0;color:var(--muted);font-size:15px;max-width:40ch}
+.ico{width:34px;height:34px;color:var(--soft)}
+.ico path,.ico rect,.ico circle,.ico polyline{fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.rv .draw{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.4s var(--ease) .25s}
+.rv.in .draw{stroke-dashoffset:0}
+
+/* slow word band */
+.band{position:relative;z-index:1;overflow:hidden;padding:30px 0;border-block:1px solid var(--line);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.band div{display:flex;width:max-content;animation:slide 60s linear infinite}
+.band span{font-weight:300;font-size:clamp(40px,7vw,84px);letter-spacing:-.03em;white-space:nowrap;padding-right:.3em;background:linear-gradient(90deg,#9fcbd6,#5f6662);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.55}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* steps, with a line that fills as you scroll */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;padding-top:30px}
+.steps::before,.steps::after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--line2)}
+.steps::after{background:var(--teal2);opacity:.6;right:auto;width:var(--p,0%)}
+.step{position:relative}
+.step .n{position:absolute;top:-36px;left:0;width:13px;height:13px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);transition:border-color .4s,background .4s}
+.step.on .n{border-color:var(--teal2);background:var(--teal2)}
+.step small{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card ul{list-style:none;margin:0;padding:0}
+.card li{position:relative;padding:9px 0 9px 26px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+.card li:first-child{border-top:0}
+.card li svg{position:absolute;left:0;top:13px;width:14px;height:14px}
+.card li svg path{fill:none;stroke:var(--teal2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .6s var(--ease);transition-delay:calc(var(--d,0) * 120ms + .3s)}
+.card.in li svg path{stroke-dashoffset:0}
+
+/* sliding cards beside the join form (3x3 glass squares) */
+.wall{position:relative;aspect-ratio:1;max-width:420px;margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:10px;padding:12px;border-radius:24px;border:1px solid var(--line);background:radial-gradient(70% 60% at 100% 0%,rgba(62,143,163,.22),transparent 70%),#0e1112}
+.wall i{border-radius:16px;border:1px solid rgba(255,255,255,.06);background:radial-gradient(circle at 28% 30%,rgba(140,197,210,.07) 0 22%,transparent 23%),linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.wall b{position:absolute;top:12px;left:12px;width:calc((100% - 44px)/3);height:calc((100% - 44px)/3);border-radius:16px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-weight:600;line-height:1.2;transform:translate(calc(var(--c)*(100% + 10px)),calc(var(--r)*(100% + 10px)));transition:transform .95s var(--spring)}
+.wall b small{display:block;font-weight:400;font-size:11px;opacity:.7;margin-top:3px}
+.wall .lg{background:linear-gradient(150deg,#4fa6ba,#2c7385);display:grid;place-items:center}
+.wall .lg svg{width:44%;height:44%}
+.wall .pl{background:#e3edef;color:#0b1416}
+.wall .gl{background:rgba(62,143,163,.16);border:1px solid rgba(140,197,210,.22);color:#e4f0f3}
+
+/* form */
+#human:empty{display:none}
+.btn:disabled{opacity:.55;cursor:default}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 2px}
+.ways label{position:relative;display:block;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;cursor:pointer;transition:border-color .2s,background .2s}
+.ways input{position:absolute;opacity:0;pointer-events:none}
+.ways label:hover{border-color:rgba(255,255,255,.28)}
+.ways label:has(:checked){border-color:var(--teal2);background:rgba(140,197,210,.08)}
+.ways strong{display:block;font-size:14px;font-weight:600;color:var(--ink)}
+.ways small{color:var(--muted);font-size:12.5px}
+.dl-note{margin:0 0 18px;max-width:60ch}
+form{display:grid;gap:16px}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+input{font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--line2);padding:9px 2px;outline:none;transition:border-color .2s}
+input:focus{border-color:var(--soft)}
+#err{color:var(--red);font-size:14px;min-height:1em;margin:0}
+.sent{margin:0;font-size:13px;color:var(--soft);display:grid;gap:10px}
+.sent[hidden]{display:none}
+.sent .bar{display:block;width:150px;height:3px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.sent .bar span{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--teal),#9fd3de);box-shadow:0 0 10px rgba(79,166,186,.45);animation:fillbar 2.4s var(--ease) forwards}
+@keyframes fillbar{to{width:100%}}
+:focus-visible{outline:2px solid var(--soft);outline-offset:3px;border-radius:6px}
+
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);transition:transform .3s var(--spring)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:10px 0 0;font-size:15px;max-width:62ch}
+
+/* is it working: one card per way in (private over Tailscale, public at meritnama.online) */
+.svc-intro{margin:-6px 0 0;max-width:60ch}
+.svcs{display:grid;gap:14px;margin-top:24px}
+.svc{display:grid;gap:14px;transition:border-color .5s,background .5s}
+.svc-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.kind{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kind b{width:6px;height:6px;border-radius:50%;background:var(--teal2)}
+.svc h3{margin:4px 0 0;font-weight:400;font-size:24px;letter-spacing:-.015em}
+.svc-state{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 13px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-weight:600;font-size:18px;line-height:1;white-space:nowrap;color:var(--soft);transition:color .4s,background .4s,border-color .4s}
+.svc-state .pulse{width:10px;height:10px}
+[data-state="up"] > .svc-head .svc-state{color:var(--green);border-color:rgba(143,199,159,.38);background:rgba(143,199,159,.1)}
+[data-state="down"] > .svc-head .svc-state{color:var(--red);border-color:rgba(217,140,140,.42);background:rgba(217,140,140,.1)}
+[data-state="degraded"] > .svc-head .svc-state{color:var(--amber);border-color:rgba(216,181,106,.42);background:rgba(216,181,106,.1)}
+.svc[data-state="up"]{border-color:rgba(143,199,159,.18)}
+.svc[data-state="down"]{border-color:rgba(217,140,140,.24);background:linear-gradient(180deg,rgba(217,140,140,.05),transparent 60%),var(--card)}
+.svc[data-state="degraded"]{border-color:rgba(216,181,106,.24)}
+.svc-info{margin:0;color:var(--soft);font-size:14.5px;max-width:64ch}
+.svc-when{margin:0;font-size:13px}
+.svc-when a{color:var(--soft)}
+.bars{display:grid;grid-template-columns:repeat(90,1fr);gap:2px;height:34px}
+.bars span{border-radius:3px;background:rgba(255,255,255,.07);transform-origin:bottom;transition:transform .2s var(--spring)}
+.bars span:hover{transform:scaleY(1.12)}
+.bars .g,.legend .g{background:var(--green)}.bars .a,.legend .a{background:var(--amber)}.bars .r,.legend .r{background:var(--red)}
+.bars-foot{display:flex;justify-content:space-between;gap:10px;font-size:12px;margin-top:-6px}
+.hist{margin-top:14px}
+.hist-head{display:flex;justify-content:space-between;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:6px}
+.hist-head b{font-weight:500;font-size:16px}
+.legend{display:inline-flex;gap:6px 10px;align-items:center;flex-wrap:wrap;font-size:12px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:-4px;background:rgba(255,255,255,.1)}
+.events{list-style:none;margin:0;padding:0}
+.events li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.events li:first-child{border-top:0}
+.events .tag2{flex:none;min-width:64px;text-align:center;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;border:1px solid transparent}
+.events .up{color:var(--green);background:rgba(143,199,159,.1);border-color:rgba(143,199,159,.28)}
+.events .down{color:var(--red);background:rgba(217,140,140,.1);border-color:rgba(217,140,140,.3)}
+.events .slow{color:var(--amber);background:rgba(216,181,106,.1);border-color:rgba(216,181,106,.3)}
+.events time{color:var(--muted);margin-left:auto;font-size:13px;white-space:nowrap}
+.hist-note{font-size:12.5px;margin:12px 0 0}
+.status .pp{display:inline-flex;align-items:center;gap:6px}
+.status .pp + .pp{padding-left:10px;border-left:1px solid var(--line2)}
+.svc.mini{padding:16px 18px;gap:8px;margin-top:10px}
+.svc.mini h3{font-size:18px}
+.svc.mini .svc-state{font-size:15px;padding:6px 12px 6px 11px}
+.svc.mini .svc-info{font-size:13.5px}
+@media (max-width:720px){.bars{gap:1px;height:30px}.bars span{border-radius:2px}.svc h3{font-size:21px}.events time{font-size:12px}}
+dialog{width:min(520px,calc(100vw - 32px));padding:22px 24px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:rgba(17,19,18,.88);color:var(--ink);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+dialog::backdrop{background:rgba(5,6,6,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog[open]{animation:dlg .35s var(--spring)}
+@keyframes dlg{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dlg-head h2{font-size:22px;margin:0}
+.x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--soft);font:400 20px/1 inherit;font-family:inherit;cursor:pointer}
+.dlg-foot{font-size:13px;margin:14px 0 0}
+
+
+footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+
+@media (max-width:720px){
+  .grid,.two,.steps{grid-template-columns:1fr}
+  .wall{max-width:300px}
+  .steps{gap:30px;padding-top:0;padding-left:28px}
+  .steps::before,.steps::after{top:0;bottom:0;left:6px;right:auto;width:1px;height:auto}
+  .steps::after{bottom:auto;height:var(--p,0%)}
+  .step .n{top:4px;left:-28px}
+  header .btn{display:none}
+  .hero{padding-top:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none;filter:none}
+  .rv .draw,.card li svg path{stroke-dashoffset:0}
+  .sent .bar span{width:100%}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="beam" aria-hidden="true">
+  <span class="drift" style="left:12%;top:220px">71.42</span>
+  <span class="drift" style="left:80%;top:180px;animation-delay:-4s">R2</span>
+  <span class="drift" style="left:18%;top:430px;animation-delay:-7s">68.9 → 69.3</span>
+  <span class="drift" style="left:74%;top:410px;animation-delay:-2s">#184</span>
+  <span class="drift" style="left:47%;top:110px;animation-delay:-9s">Σ</span>
+</div>
+
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top" aria-label="meritNAMA">
+      <svg viewBox="0 0 110 106" aria-hidden="true"><path d="M18 88 V50 a11 11 0 0 1 22 0 V88 M40 50 a11 11 0 0 1 22 0 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 V94" fill="none" stroke="#ececec" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle class="dot" cx="80" cy="20" r="7" fill="#8cc5d2"/></svg>
+      <b>merit<span>NAMA</span></b>
+    </a>
+    <span class="grow"></span>
+    <a class="navlink" href="merit.html">Merit check</a>
+    <button type="button" class="status" id="pill" aria-haspopup="dialog" aria-label="Site status"><span class="pp" data-svc="private" data-state="checking"><span class="pulse"></span>Private</span><span class="pp" data-svc="public" data-state="checking"><span class="pulse"></span>Public</span></button>
+    <a class="btn main" href="#ask">Ask to join <i>→</i></a>
+  </header>
+
+  <section class="vsec" aria-labelledby="vh">
+    <span class="tag"><b></b>Merit check · induction 22</span>
+    <h2 class="vh" id="vh" aria-label="Does the merit add up?"><span class="w" style="--i:0">Does</span> <span class="w" style="--i:1">the</span> <span class="w" style="--i:2">merit</span><br><span class="w" style="--i:3">add</span> <span class="w" style="--i:4">up?</span></h2>
+    <p class="lead">Check any official merit against PHF's own gazette and the notified formula. If no whole PGET score out of 200 explains it, something else has been added. See the likely part.</p>
+    <div class="vnum">
+      <div><b>463</b><span>follow the formula</span></div>
+      <div><b style="color:var(--amber)">202</b><span>don't, of 665 selected</span></div>
+      <div><b>187</b><span>only an extra part of up to 2 marks explains</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn main" href="merit.html#check">Verify merit <i>→</i></a>
+      <a class="btn ghost" href="merit.html#findings">See what the documents show</a>
+    </div>
+    <div class="facts"><span>Only PHF's documents</span><span>No names</span><span>Not official</span></div>
+  </section>
+
+  <main id="top">
+    <div class="hero">
+      <span class="tag"><b></b>Members only · by request</span>
+      <h1 aria-label="Your merit record, in one place"><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">merit</span> <span class="w" style="--i:2">record,</span> <span class="w" style="--i:3">in</span> <span class="w" style="--i:4">one</span> <span class="w" style="--i:5">place</span></h1>
+      <p class="lead rv" style="--d:6">A small, independent space for doctors applying for postgraduate training. It reads PHF's published lists, shows you your own record, and gives a rough estimate for the next list.</p>
+      <div class="cta rv" style="--d:8">
+        <a class="btn main" href="#ask">Ask to join <i>→</i></a>
+        <a class="btn ghost" href="#how">How joining works</a>
+      </div>
+      <div class="facts rv" style="--d:10"><span>Independent</span><span>Not official</span><span>Estimates can be wrong</span></div>
+    </div>
+
+    <section aria-labelledby="inside">
+      <p class="kicker rv">What's inside</p>
+      <h2 id="inside" class="rv" style="--d:1">Four things, kept plain</h2>
+      <div class="grid" id="grid">
+        <div class="cell rv" style="--d:1">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><rect class="draw" x="6" y="4" width="20" height="24" rx="3"/><path class="draw" d="M11 11h10M11 16h10M11 21h6"/></svg>
+          <h3>PHF's lists, as published</h3>
+          <p>Merit lists and notices exactly as PHF put them out. Names included, nothing changed.</p>
+        </div>
+        <div class="cell rv" style="--d:2">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><circle class="draw" cx="16" cy="11" r="5"/><path class="draw" d="M6 27c1.5-5 5.5-8 10-8s8.5 3 10 8"/></svg>
+          <h3>Your own record</h3>
+          <p>Your merit, your place, and your choices next to past closing merits.</p>
+        </div>
+        <div class="cell rv" style="--d:3">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><polyline class="draw" points="4,24 11,17 16,20 27,8"/><path class="draw" d="M21 8h6v6"/></svg>
+          <h3>An estimate, clearly a guess</h3>
+          <p>A rough idea of the next list, worked out from published data. Not a result.</p>
+        </div>
+        <div class="cell rv" style="--d:4">
+          <svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="draw" d="M5 8h16a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-9l-5 4v-4H5z"/><path class="draw" d="M24 13h3v10h-3v3l-4-3"/></svg>
+          <h3>Rooms for your induction</h3>
+          <p>Group chats for your induction and the specialities you chose. Questions can be answered and marked.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="band" aria-hidden="true"><div>
+  <span>merit lists · closing merits · your choices · rounds ·</span><span>merit lists · closing merits · your choices · rounds ·</span>
+</div></div>
+
+<!-- Live "happening inside" feed: de-identified events from the NAS (/recent.json), one at a
+     time, fading in and out. Hides itself if the site can't be reached or there's nothing to show. -->
+<style>
+  :root{ --lf-serif:Georgia,"Times New Roman",serif; }
+  .lf{position:relative;padding:76px 20px;background:var(--bg);overflow:hidden}
+  .lf::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,rgba(140,197,210,.06),transparent 70%);pointer-events:none}
+  .lf-head{position:relative;text-align:center;margin-bottom:8px}
+  .lf-live{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal2)}
+  .lf-dot{width:7px;height:7px;border-radius:50%;background:var(--teal2);animation:lf-ping 2s ease-out infinite}
+  @keyframes lf-ping{0%{box-shadow:0 0 0 0 rgba(140,197,210,.45)}100%{box-shadow:0 0 0 10px rgba(140,197,210,0)}}
+  .lf-sub{color:var(--muted);font-size:14px;max-width:46ch;margin:12px auto 0}
+  .lf-stage{position:relative;min-height:300px;display:grid;place-items:center;max-width:820px;margin:0 auto}
+  .lf-item{grid-area:1/1;text-align:center;opacity:0;transform:translateY(16px) scale(.99);filter:blur(3px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);pointer-events:none}
+  .lf-item.on{opacity:1;transform:none;filter:none}
+  .lf-eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  .lf-big{font-family:var(--lf-serif);font-weight:600;font-size:clamp(28px,5vw,50px);line-height:1.1;color:var(--ink);margin:0}
+  .lf-big2{font-family:var(--lf-serif);font-weight:600;font-size:clamp(22px,3.4vw,34px);line-height:1.15;color:var(--ink);margin:0}
+  .lf-num{font:600 clamp(72px,15vw,150px)/1 ui-monospace,Consolas,monospace;letter-spacing:-.03em;color:var(--ink);margin:6px 0 2px}
+  .lf-bl{filter:blur(12px);opacity:.75;-webkit-user-select:none;user-select:none}
+  .lf-quote{font-family:var(--lf-serif);font-style:italic;font-weight:500;font-size:clamp(26px,4.4vw,44px);line-height:1.22;color:var(--ink);margin:0;border:0;padding:0}
+  .lf-meta{color:var(--muted);font-size:14px;margin:18px 0 0}
+  .lf-glyph{font-size:46px;line-height:1;color:var(--amber);margin-bottom:14px}
+  .lf-foot{position:relative;text-align:center;color:var(--muted);font-size:12.5px;margin:30px auto 0;max-width:60ch}
+  @media (prefers-reduced-motion: reduce){.lf-item{transition:opacity .4s linear;transform:none;filter:none}.lf-dot{animation:none}}
+</style>
+<section class="lf" id="lf" hidden aria-label="Happening inside meritNAMA right now">
+  <div class="lf-head">
+    <span class="lf-live"><span class="lf-dot"></span>Live</span>
+    <p class="lf-sub">Happening inside, right now — names removed, numbers blurred, times rounded.</p>
+  </div>
+  <div class="lf-stage" id="lf-stage"></div>
+  <p class="lf-foot">You can tell the site is busy, never who with.</p>
+</section>
+<script>
+(function(){
+  var sec=document.getElementById('lf'),stage=document.getElementById('lf-stage');
+  if(!sec||!stage) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function build(ev){
+    var it=el('div','lf-item');
+    if(ev.type==='chat'){
+      it.appendChild(el('p','lf-eyebrow','asked in chat'+(ev.programme?' · '+ev.programme:'')));
+      it.appendChild(el('blockquote','lf-quote','\u201C'+ev.line+'\u201D'));
+      it.appendChild(el('p','lf-meta',ev.when));
+    } else if(ev.type==='closing'){
+      it.appendChild(el('p','lf-eyebrow','Closing merit · '+ev.when));
+      it.appendChild(el('div','lf-big2',ev.speciality+' closed around'));
+      var n=el('div','lf-num');n.appendChild(document.createTextNode(ev.whole+'.'));n.appendChild(el('span','lf-bl','\u2593\u2593'));it.appendChild(n);
+      if(ev.hospital) it.appendChild(el('p','lf-meta',ev.hospital));
+    } else if(ev.type==='estimate'){
+      it.appendChild(el('div','lf-glyph','\u2605'));
+      it.appendChild(el('div','lf-big','A fresh estimated list just finished'));
+      it.appendChild(el('p','lf-meta',ev.when));
+    } else if(ev.type==='list'){
+      it.appendChild(el('div','lf-big','The round '+ev.round+' list just came in'));
+      it.appendChild(el('p','lf-meta',ev.when));
+    } else if(ev.type==='online'){
+      it.appendChild(el('div','lf-big',ev.count+' members are reading right now'));
+    } else if(ev.type==='correction'){
+      it.appendChild(el('div','lf-big','The team corrected '+ev.count+' record'+(ev.count>1?'s':'')));
+      it.appendChild(el('p','lf-meta','since the latest list'));
+    } else return null;
+    return it;
+  }
+  function run(events){
+    var items=events.map(build).filter(Boolean);
+    if(!items.length){return;}
+    items.forEach(function(it){stage.appendChild(it);});
+    sec.hidden=false;
+    var i=0;items[0].classList.add('on');
+    if(items.length<2)return;
+    setInterval(function(){items[i].classList.remove('on');i=(i+1)%items.length;items[i].classList.add('on');},reduce?6000:4800);
+  }
+  fetch('https://meritnama.online/recent.json',{cache:'no-store',mode:'cors',signal:AbortSignal.timeout(7000)})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(j){if(j&&j.events&&j.events.length)run(j.events);})
+    .catch(function(){});
+})();
+</script>
+
+<div class="wrap">
+  <section id="how" aria-labelledby="howh">
+    <p class="kicker rv">How joining works</p>
+    <h2 id="howh" class="rv" style="--d:1">Three steps, one person in the loop</h2>
+    <div class="steps" id="steps">
+      <div class="step rv" style="--d:1"><span class="n"></span><small>Step 1</small><h3>You ask</h3><p>Send your email and applicant ID below. It goes straight to the team.</p></div>
+      <div class="step rv" style="--d:2"><span class="n"></span><small>Step 2</small><h3>A person checks</h3><p>Each request is checked by hand against PHF's published lists.</p></div>
+      <div class="step rv" style="--d:3"><span class="n"></span><small>Step 3</small><h3>One email</h3><p>If approved, you get an email with how to get in.</p><p class="muted" style="margin-top:12px">The app is the private way in — there's a <a style="color:var(--teal2);text-decoration:underline" href="#get">download below</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="get" aria-labelledby="geth">
+    <p class="kicker rv">The apps</p>
+    <h2 id="geth" class="rv" style="--d:1">Get the app</h2>
+    <p class="muted rv dl-note" style="--d:1">The app is the private way in. You still sign in with the approved join key from your email — the download by itself does not let you in.</p>
+    <div class="two">
+      <div class="card rv" style="--d:1">
+        <span class="kind"><b></b>Android</span>
+        <h3 style="margin:.45em 0 .15em">Phone app</h3>
+        <p class="muted" style="margin:0 0 16px">Android 8 and up · 29 MB</p>
+        <a class="btn main" href="https://github.com/itskaero/meritnama/raw/app/meritnama.apk">Download .apk <i>↓</i></a>
+        <p class="muted" style="font-size:13px;margin:14px 0 0">Android may warn before it installs. <a style="color:var(--teal2);text-decoration:underline" href="install.html#android">How to install it safely</a>.</p>
+      </div>
+      <div class="card rv" style="--d:2">
+        <span class="kind"><b></b>Windows</span>
+        <h3 style="margin:.45em 0 .15em">Computer app</h3>
+        <p class="muted" style="margin:0 0 16px">Windows 10 and up · 58 MB</p>
+        <a class="btn main" href="https://github.com/itskaero/meritnama/raw/app/meritnama.exe">Download .exe <i>↓</i></a>
+        <p class="muted" style="font-size:13px;margin:14px 0 0">Windows may warn before it opens. <a style="color:var(--teal2);text-decoration:underline" href="install.html#windows">How to open it safely</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="see">
+    <p class="kicker rv">Privacy</p>
+    <h2 id="see" class="rv" style="--d:1">What others see</h2>
+    <div class="two">
+      <div class="card rv" style="--d:1">
+        <ul>
+          <li style="--d:0"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg>PHF's lists are public, names included, exactly as PHF shows them</li>
+          <li style="--d:1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg>Beyond those, your initials and applicant ID, unless you choose to show your name</li>
+        </ul>
+      </div>
+      <div class="card rv" style="--d:2">
+        <ul>
+          <li style="--d:0"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg>Not your college, house job or choices, unless you share your choices</li>
+          <li style="--d:1"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7"/></svg>You can hide your name or PMDC number at any time</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="ask" aria-labelledby="askh">
+    <div class="two">
+      <div class="rv">
+        <p class="kicker">Ask to join</p>
+        <h2 id="askh">Send a request</h2>
+        <p class="muted">A person checks each request against the published lists. If it is approved, you get one email.</p>
+        <div class="wall" id="wall" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <b class="lg"><svg viewBox="0 0 110 106"><path d="M18 88 V50 a11 11 0 0 1 22 0 V88 M40 50 a11 11 0 0 1 22 0 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 V94" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="20" r="7" fill="#fff"/></svg></b>
+          <b class="pl">PHF's lists<small>As published</small></b>
+          <b class="gl">Your record<small>Merit, place</small></b>
+          <b class="pl">An estimate<small>Clearly a guess</small></b>
+          <b class="gl">Rooms<small>Your induction</small></b>
+        </div>
+      </div>
+      <form id="form" class="card rv" style="--d:1" novalidate>
+        <label>Email<input id="email" type="email" autocomplete="email" required></label>
+        <label>Applicant ID<input id="aid" inputmode="numeric" autocomplete="off" maxlength="20" required></label>
+        <label>Invite code, if a member gave you one<input id="code" autocomplete="off" maxlength="40"></label>
+        <fieldset style="border:0;padding:0;margin:0;min-width:0">
+          <legend class="muted" style="font-size:13px;margin:0 0 6px;padding:0">How would you like in?</legend>
+          <div class="ways">
+            <label><input type="radio" name="way" value="app" checked><strong>Private app</strong><small>Android or Windows</small></label>
+            <label><input type="radio" name="way" value="web"><strong>Open website</strong><small>Any browser</small></label>
+          </div>
+        </fieldset>
+        <div id="human"></div>
+        <p id="err" role="alert"></p>
+        <button id="send" class="btn main" type="submit" style="justify-self:start">Send request <i>→</i></button>
+        <p class="muted" style="font-size:13px;margin:0">Only the meritNAMA team sees it. Cloudflare checks that you're human and passes the request on.</p>
+        <p id="mail" class="muted" style="font-size:13px;margin:0" hidden>Not going through? <a id="mailto">Send it by email instead</a>.</p>
+        <p id="sent" class="sent" hidden role="status"><span class="bar"><span></span></span>Request received. A person checks each request by hand. If it's approved, you'll get an email.</p>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq">
+    <p class="kicker rv">Questions</p>
+    <h2 id="faq" class="rv" style="--d:1">Before you ask</h2>
+    <div class="rv" style="--d:2">
+      <details><summary>Is this official?</summary><p>No. meritNAMA is independent and unofficial. PHF's own notices are what count; always check them yourself.</p></details>
+      <details><summary>Are the estimates right?</summary><p>Not always. They are worked out from PHF's published data and past inductions, and real lists often move differently.</p></details>
+      <details><summary>Why do I have to ask?</summary><p>So only candidates are inside, and nobody's details are open to the whole internet.</p></details>
+      <details><summary>Is there a fee?</summary><p>Any fee is shown inside before you pay anything. Nothing is charged on this page.</p></details>
+    </div>
+  </section>
+
+  <section id="status" aria-labelledby="stath">
+    <p class="kicker rv">Site status</p>
+    <h2 id="stath" class="rv" style="--d:1">Is meritNAMA working?</h2>
+    <p class="muted svc-intro rv" style="--d:2">There are two ways in, and each is checked on its own.</p>
+    <div class="svcs">
+      <article class="card svc rv" style="--d:2" data-svc="private" data-state="checking">
+        <div class="svc-head"><div><span class="kind"><b></b>Private</span><h3>Tailscale</h3></div><span class="svc-state"><span class="pulse"></span><span class="word">Checking…</span></span></div>
+        <p class="svc-info">Members only. It opens through Tailscale, a free app that links a member's phone or computer to meritNAMA privately. Without it, this way in can't be reached.</p>
+        <div class="bars" role="img" aria-label="Tailscale: daily status for the last 90 days"></div>
+        <div class="bars-foot muted"><span>90 days ago</span><span class="pct"></span><span>Today</span></div>
+        <p class="svc-when muted"></p>
+      </article>
+      <article class="card svc rv" style="--d:3" data-svc="public" data-state="checking">
+        <div class="svc-head"><div><span class="kind"><b></b>Public</span><h3>meritnama.online</h3></div><span class="svc-state"><span class="pulse"></span><span class="word">Checking…</span></span></div>
+        <p class="svc-info">Open to everyone, worldwide, in any browser. No app needed.</p>
+        <div class="bars" role="img" aria-label="meritnama.online: daily status for the last 90 days"></div>
+        <div class="bars-foot muted"><span>90 days ago</span><span class="pct"></span><span>Today</span></div>
+        <p class="svc-when muted"></p>
+      </article>
+    </div>
+    <div class="card hist rv" style="--d:4">
+      <div class="hist-head"><b>Recent changes</b><span class="legend muted"><i class="g"></i>Online <i class="a"></i>Partly <i class="r"></i>Offline <i class="n"></i>No data</span></div>
+      <ul class="events" id="events"><li class="muted">Loading…</li></ul>
+      <p class="muted hist-note">Each way in is checked every 15 minutes. Times are in your own time zone.</p>
+    </div>
+  </section>
+
+  <dialog id="whereDlg" aria-labelledby="whereTitle">
+    <form method="dialog">
+      <div class="dlg-head"><h2 id="whereTitle">Is meritNAMA working?</h2><button class="x" aria-label="Close">×</button></div>
+      <article class="card svc mini" data-svc="private" data-state="checking">
+        <div class="svc-head"><div><span class="kind"><b></b>Private</span><h3>Tailscale</h3></div><span class="svc-state"><span class="pulse"></span><span class="word">Checking…</span></span></div>
+        <p class="svc-info">Members only. It opens through Tailscale, a free app that links a member's phone or computer to meritNAMA privately. Without it, this way in can't be reached.</p>
+        <p class="svc-when muted"></p>
+      </article>
+      <article class="card svc mini" data-svc="public" data-state="checking">
+        <div class="svc-head"><div><span class="kind"><b></b>Public</span><h3>meritnama.online</h3></div><span class="svc-state"><span class="pulse"></span><span class="word">Checking…</span></span></div>
+        <p class="svc-info">Open to everyone, worldwide, in any browser. No app needed.</p>
+        <p class="svc-when muted"></p>
+      </article>
+      <p class="muted dlg-foot"><a href="#status">Last 90 days and recent changes</a></p>
+    </form>
+  </dialog>
+
+  <footer><span>meritNAMA · independent and unofficial</span><span>Not connected to PHF</span></footer>
+</div>
+
+<script>
+const CONTACT = "namamerit@gmail.com";
+const $ = (s) => document.querySelector(s);
+
+// Join request: goes to the letterbox, which the members' site collects from every minute.
+// If that can't be reached, the visitor can send the same request by email.
+const LETTERBOX = "https://meritnama-letterbox.itskaerox.workers.dev/request";
+const HUMAN_KEY = "0x4AAAAAAG3zlgEGVFRKZkuS"; // Cloudflare Turnstile, public by design
+const WAIT = "Wait for the human check above the button, then send again.";
+let widget = null, human = "";
+function loadHuman() {
+  if (loadHuman.done) return;
+  loadHuman.done = true;
+  window.onHuman = () => {
+    widget = turnstile.render("#human", { sitekey: HUMAN_KEY, theme: "dark", size: "flexible", callback: (t) => { human = t; if ($("#err").textContent === WAIT) $("#err").textContent = ""; }, "expired-callback": () => { human = ""; }, "error-callback": () => { human = ""; offerMail(); } });
+  };
+  const s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onHuman";
+  s.async = true;
+  s.onerror = offerMail;
+  document.head.append(s);
+}
+// Loaded only when the form is near or touched, so reading the page contacts nobody extra.
+new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); loadHuman(); } }, { rootMargin: "200px" }).observe($("#form"));
+$("#form").addEventListener("focusin", loadHuman);
+
+function offerMail() {
+  const body = `Please let me join meritNAMA.\n\nEmail: ${$("#email").value.trim()}\nApplicant ID: ${$("#aid").value.trim()}\nInvite code: ${$("#code").value.trim().toUpperCase() || "none"}\n`;
+  $("#mailto").href = `mailto:${CONTACT}?subject=${encodeURIComponent("Join meritNAMA")}&body=${encodeURIComponent(body)}`;
+  $("#mail").hidden = false;
+}
+$("#form").addEventListener("input", () => { if (!$("#mail").hidden) offerMail(); });
+
+$("#form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("#email").value.trim(), aid = $("#aid").value.trim(), code = $("#code").value.trim().toUpperCase();
+  const kind = (document.querySelector('input[name="way"]:checked')?.value === "web") ? "public" : "private";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("#err").textContent = "Enter the email you want to use."; $("#email").focus(); return; }
+  if (!/^[A-Za-z0-9-]{2,20}$/.test(aid)) { $("#err").textContent = "Enter your applicant ID as it appears on the merit list."; $("#aid").focus(); return; }
+  if (code && !/^[A-Z0-9-]+$/.test(code)) { $("#err").textContent = "An invite code has only letters, numbers and dashes."; $("#code").focus(); return; }
+  if (!human) { loadHuman(); $("#err").textContent = WAIT; offerMail(); return; }
+  $("#err").textContent = "";
+  $("#sent").hidden = true;
+  $("#send").disabled = true;
+  try {
+    const res = await fetch(LETTERBOX, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, applicantId: aid, code, kind, turnstileToken: human }), signal: AbortSignal.timeout(15000) });
+    if (!res.ok) {
+      const j = await res.json().catch(() => null);
+      $("#err").textContent = j?.error || "The request didn't go through. Try again in a minute.";
+      offerMail();
+      return;
+    }
+    $("#mail").hidden = true;
+    e.target.reset();
+    $("#sent").hidden = false;
+  } catch {
+    $("#err").textContent = "The request didn't go through. Check your connection and try again.";
+    offerMail();
+  } finally {
+    $("#send").disabled = false;
+    human = "";
+    if (widget !== null) turnstile.reset(widget); // each check works once
+  }
+});
+
+// Cards slide one at a time into an empty neighbouring square.
+(() => {
+  const cards = [...document.querySelectorAll("#wall b")];
+  const at = [1, 3, 5, 6, 8];
+  const place = () => cards.forEach((c, i) => { c.style.setProperty("--c", at[i] % 3); c.style.setProperty("--r", Math.floor(at[i] / 3)); });
+  place();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const near = (n) => { const r = Math.floor(n / 3), c = n % 3; return [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([y, x]) => y >= 0 && y < 3 && x >= 0 && x < 3).map(([y, x]) => y * 3 + x); };
+  let last = -1;
+  setInterval(() => {
+    if (document.hidden) return;
+    const moves = at.flatMap((n, i) => i === last ? [] : near(n).filter((m) => !at.includes(m)).map((m) => [i, m]));
+    if (!moves.length) return;
+    const [i, m] = moves[Math.floor(Math.random() * moves.length)];
+    at[i] = m; last = i; place();
+  }, 2600);
+})();
+
+// Is it working? Two ways in. Public: this device asks meritnama.online live. Private (Tailscale):
+// outsiders can't reach it, so the page shows the latest check made from inside the members' network.
+// Both are also checked every 15 minutes by a scheduled job that keeps log.json on the status-log branch.
+const SITE = "https://meritnama.online";
+const LOG = "https://raw.githubusercontent.com/itskaero/meritnama/status-log/log.json";
+const NAME = { private: "Tailscale", public: "meritnama.online" };
+const WORD = { checking: "Checking…", up: "Online", degraded: "Slow", down: "Offline", unknown: "Not checked" };
+const fromLog = (st) => (st === "up" ? "up" : st === "slow" ? "degraded" : "down");
+function esc(t) { return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function ago(iso) {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
+}
+function paint(id, state, when) {
+  document.querySelectorAll(`[data-svc="${id}"]`).forEach((el) => {
+    el.dataset.state = state;
+    const w = el.querySelector(".word"); if (w) w.textContent = WORD[state];
+    const n = el.querySelector(".svc-when"); if (n) n.innerHTML = when;
+    if (el.classList.contains("pp")) el.title = `${el.textContent}: ${WORD[state]}`;
+  });
+  $("#pill").setAttribute("aria-label", `Site status. Private: ${$('.pp[data-svc="private"]').dataset.state === "checking" ? "checking" : WORD[$('.pp[data-svc="private"]').dataset.state]}. Public: ${WORD[$('.pp[data-svc="public"]').dataset.state]}.`);
+}
+fetch(`${SITE}/api/health`, { cache: "no-store", mode: "cors", signal: AbortSignal.timeout(7000) })
+  .then((r) => r.json().catch(() => ({})).then((j) => (j.status === "ok" ? "up" : j.status === "degraded" ? "degraded" : "down")))
+  .catch(() => "down")
+  .then((st) => paint("public", st, "Checked live from your device just now." + (st === "up" ? ` <a href="${SITE}" rel="noopener">Open it</a>` : "")));
+
+function drawBars(id, days) {
+  const bars = [], today = new Date();
+  let checks = 0, up = 0;
+  for (let i = 89; i >= 0; i--) {
+    const d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - i));
+    const key = d.toISOString().slice(0, 10), v = days && days[key];
+    const label = d.toLocaleDateString(undefined, { day: "numeric", month: "short", timeZone: "UTC" });
+    if (!v || !v.checks) { bars.push(`<span title="${label}: no data"></span>`); continue; }
+    checks += v.checks; up += v.up;
+    const pct = v.up / v.checks, cls = pct >= 0.99 ? "g" : pct > 0 || v.slow ? "a" : "r";
+    bars.push(`<span class="${cls}" title="${label}: online ${Math.round(pct * 100)}% of checks"></span>`);
+  }
+  const card = $(`.svc[data-svc="${id}"] .bars`).parentNode;
+  card.querySelector(".bars").innerHTML = bars.join("");
+  card.querySelector(".pct").textContent = checks ? `${(100 * up / checks).toFixed(2)}% online` : "No checks yet";
+}
+function drawHistory(log) {
+  const sv = log ? log.services || { public: log } : {};
+  drawBars("private", sv.private && sv.private.days);
+  drawBars("public", sv.public && sv.public.days);
+  const p = sv.private && sv.private.last;
+  if (!log) paint("private", "checking", "");
+  else if (p && Date.now() - new Date(p.at) < 45 * 60000) paint("private", fromLog(p.state), `Checked ${esc(ago(p.at))} from inside the members' network.`);
+  else if (p) paint("private", "unknown", `No recent check. The last one, ${esc(ago(p.at))}, said ${WORD[fromLog(p.state)].toLowerCase()}.`);
+  else paint("private", "unknown", "Not checked yet.");
+  const words = { up: ["Online", "is back online"], down: ["Offline", "went offline"], slow: ["Slow", "became slow"] };
+  const ev = ["private", "public"].flatMap((id) => ((sv[id] && sv[id].events) || []).map((e) => ({ ...e, id })))
+    .sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, 10);
+  $("#events").innerHTML = ev.length ? ev.map((e) => {
+    const k = e.state in words ? e.state : "down", w = words[k];
+    const when = new Date(e.at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    return `<li><span class="tag2 ${k}">${w[0]}</span><span>${NAME[e.id]} ${e.from ? w[1] : "first check: " + w[0].toLowerCase()}</span><time datetime="${esc(e.at)}">${esc(when)}</time></li>`;
+  }).join("") : '<li class="muted">No changes yet.</li>';
+}
+drawHistory(null);
+fetch(`${LOG}?t=${Math.floor(Date.now() / 300000)}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => drawHistory(j || { services: {} })).catch(() => { drawHistory({ services: {} }); paint("private", "unknown", "Couldn't load the checks right now."); $("#events").innerHTML = '<li class="muted">Couldn\'t load the log right now.</li>'; });
+
+$("#pill").addEventListener("click", () => $("#whereDlg").showModal());
+$("#whereDlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+// Reveal on scroll.
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+// Soft light under the pointer on the grid.
+const grid = $("#grid");
+grid.addEventListener("pointermove", (e) => { const r = grid.getBoundingClientRect(); grid.style.setProperty("--x", `${e.clientX - r.left}px`); grid.style.setProperty("--y", `${e.clientY - r.top}px`); });
+grid.addEventListener("pointerleave", () => { grid.style.setProperty("--x", "-500px"); grid.style.setProperty("--y", "-500px"); });
+
+// The steps line fills as the section scrolls past.
+const steps = $("#steps"), stepEls = [...steps.querySelectorAll(".step")];
+function fill() {
+  const r = steps.getBoundingClientRect(), vh = innerHeight;
+  const p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (r.height + vh * 0.25)));
+  steps.style.setProperty("--p", `${Math.round(p * 100)}%`);
+  stepEls.forEach((el, i) => el.classList.toggle("on", p >= i / stepEls.length + 0.02));
+}
+addEventListener("scroll", fill, { passive: true }); fill();
+</script>
+</body>
+</html>

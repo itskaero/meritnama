@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Installing meritNAMA</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0b0c0c; --card:#111312; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --ink:#ececec; --soft:#c4c7c5; --muted:#868b88; --teal2:#8cc5d2; --amber:#d8b56a;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--teal2)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.brand b{width:8px;height:8px;border-radius:50%;background:var(--teal2);display:inline-block}
+.back{font-size:14px;text-decoration:none;color:var(--soft)}
+.back:hover{color:var(--ink)}
+h1{font-weight:300;font-size:clamp(30px,6vw,46px);letter-spacing:-.02em;margin:40px 0 10px}
+.lead{color:var(--soft);font-size:17px;max-width:60ch;margin:0 0 8px}
+h2{font-weight:500;font-size:24px;letter-spacing:-.01em;margin:0 0 4px}
+.kind{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.kind b{width:6px;height:6px;border-radius:50%;background:var(--teal2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px 0}
+ol{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:s}
+ol li{position:relative;padding:0 0 14px 40px;counter-increment:s}
+ol li:last-child{padding-bottom:0}
+ol li::before{content:counter(s);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:13px;color:var(--soft)}
+ol li b{color:var(--ink);font-weight:600}
+.note{border-left:2px solid var(--amber);padding:2px 0 2px 14px;margin:14px 0 0;color:var(--soft);font-size:14.5px}
+.muted{color:var(--muted)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+code{background:#0e1112;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><b></b>meritNAMA</a>
+    <a class="back" href="index.html">← Back</a>
+  </header>
+
+  <h1>Installing the app</h1>
+  <p class="lead">The apps aren't on the Play Store or signed yet, so your phone or computer may show a warning the first time. That's normal for an app you download directly. Only install it if you got it from the meritNAMA team's email or this page.</p>
+
+  <section id="android">
+    <span class="kind"><b></b>Android</span>
+    <h2>On an Android phone</h2>
+    <div class="card">
+      <ol>
+        <li>Tap <b>Download .apk</b> and wait for it to finish.</li>
+        <li>Open the downloaded file. If the phone asks, allow installing from this app (your browser or Files) this once.</li>
+        <li>If you see <b>"App not scanned"</b> or <b>"Unsafe app blocked"</b> from Play Protect, tap <b>More details</b>, then <b>Install anyway</b>.</li>
+        <li>Open meritNAMA and sign in with the join key from your approval email.</li>
+      </ol>
+      <p class="note">Play Protect warns because the app isn't from the Play Store, not because anything is wrong with it. If you'd rather not install anything, choose <b>Open website</b> when you ask to join.</p>
+    </div>
+  </section>
+
+  <section id="windows">
+    <span class="kind"><b></b>Windows</span>
+    <h2>On a Windows computer</h2>
+    <div class="card">
+      <ol>
+        <li>Click <b>Download .exe</b> and wait for it to finish.</li>
+        <li>Open the file. Windows SmartScreen may show <b>"Windows protected your PC"</b>.</li>
+        <li>Click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Open meritNAMA and sign in with the join key from your approval email.</li>
+      </ol>
+      <p class="note">SmartScreen warns because the app isn't signed with a paid certificate yet, not because anything is wrong with it. If your browser also pauses the download, choose <b>Keep</b>.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>If it still won't open</h2>
+    <p class="muted">Delete the file and download it again from this page — a half-finished download won't open. Still stuck? Reply to your approval email and the team will help.</p>
+  </section>
+
+  <footer>
+    <span>meritNAMA · independent and unofficial</span>
+    <span>Not connected to PHF</span>
+  </footer>
+</div>
+</body>
+</html>

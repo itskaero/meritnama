@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Merit check · meritNAMA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 106'%3E%3Crect width='110' height='106' rx='24' fill='%230b0c0c'/%3E%3Cpath d='M18 88 V50 a11 11 0 0 1 22 0 V88 M40 50 a11 11 0 0 1 22 0 a12 12 0 1 1 24 0 a12 12 0 1 1 -24 0 V94' fill='none' stroke='%23ececec' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='80' cy='20' r='7' fill='%238cc5d2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --bg:#0b0c0c; --card:#111312; --card2:#0e1112; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --ink:#ececec; --soft:#c4c7c5; --muted:#868b88; --green:#8fc79f; --teal:#3e8fa3; --teal2:#8cc5d2; --red:#d98c8c; --amber:#d8b56a;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+a{color:var(--teal2)}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.brand b{width:8px;height:8px;border-radius:50%;background:var(--teal2);display:inline-block}
+.back{font-size:14px;text-decoration:none;color:var(--soft)}
+.back:hover{color:var(--ink)}
+h1{font-weight:300;font-size:clamp(30px,6vw,46px);letter-spacing:-.02em;margin:40px 0 10px}
+.lead{color:var(--soft);font-size:17px;max-width:62ch;margin:0 0 8px}
+h2{font-weight:500;font-size:24px;letter-spacing:-.01em;margin:0 0 6px}
+.kind{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.kind b{width:6px;height:6px;border-radius:50%;background:var(--teal2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px 0}
+.note{border-left:2px solid var(--amber);padding:2px 0 2px 14px;margin:14px 0 0;color:var(--soft);font-size:14.5px}
+.muted{color:var(--muted)}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+footer{padding:28px 0 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line)}
+code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.92em}
+.formula{font-size:17px;background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:16px 18px;margin:14px 0;line-height:1.8}
+.formula b{color:var(--teal2);font-weight:600}
+.num{font-variant-numeric:tabular-nums}
+
+/* the two ways to check */
+.seg{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line2);border-radius:99px;margin:4px 0 18px}
+.seg button{font:inherit;font-size:14px;color:var(--soft);background:transparent;border:0;border-radius:99px;padding:8px 16px;cursor:pointer}
+.seg button[aria-selected="true"]{background:#f2f2f2;color:#0b0c0c;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;width:100%;font-variant-numeric:tabular-nums}
+input:focus{outline:none;border-color:var(--teal2)}
+.opt{color:var(--muted);font-weight:400}
+.go{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;margin-top:16px;border-radius:99px;border:0;background:#f2f2f2;color:#0b0c0c;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.go:hover{background:#fff}
+.hidden{display:none}
+
+/* result */
+.out{margin-top:20px;display:grid;gap:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.fact{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fact span{display:block;font-size:12px;color:var(--muted)}
+.fact b{display:block;font-size:20px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.fact small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--soft)}
+.steps li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line2);padding:6px 0}
+.steps li b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{border-radius:14px;padding:14px 16px;font-size:15.5px}
+.verdict h3{margin:0 0 4px;font-size:17px;font-weight:600}
+.verdict p{margin:0;color:var(--soft)}
+.verdict.ok{background:rgba(143,199,159,.08);border:1px solid rgba(143,199,159,.35)}
+.verdict.ok h3{color:var(--green)}
+.verdict.off{background:rgba(216,181,106,.08);border:1px solid rgba(216,181,106,.4)}
+.verdict.off h3{color:var(--amber)}
+.verdict.err{background:rgba(217,140,140,.08);border:1px solid rgba(217,140,140,.35)}
+.verdict.err h3{color:var(--red)}
+
+/* findings */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.stat b{display:block;font-size:30px;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{font-size:13.5px;color:var(--muted)}
+.bar{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin:6px 0 4px}
+.bar i{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.likely{background:var(--card2);border:1px solid var(--line2);border-radius:14px;padding:14px 16px}
+.likely h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.likely p{margin:0 0 10px;color:var(--soft);font-size:14.5px}
+.likely table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.likely th{text-align:left;font-weight:500;color:var(--muted);font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line2)}
+.likely td{padding:7px 8px;border-bottom:1px dashed var(--line);color:var(--muted)}
+.likely tr.hit td{color:var(--ink)}
+.likely tr.hit td:first-child{box-shadow:inset 2px 0 0 var(--amber)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 10px;border-radius:99px;background:rgba(216,181,106,.12);color:var(--amber);border:1px solid rgba(216,181,106,.35);margin:0 6px 8px 0}
+.chip.teal{background:rgba(140,197,210,.1);color:var(--teal2);border-color:rgba(140,197,210,.35)}
+.tablewrap{overflow-x:auto}
+/* hero, as on the start page */
+body{overflow-x:hidden}
+.wrap{position:relative;z-index:1}
+.beam{position:absolute;inset:0 0 auto 0;height:720px;pointer-events:none;overflow:hidden;z-index:0}
+.beam::before{content:"";position:absolute;left:62%;top:-220px;width:760px;height:760px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(62,143,163,.18),rgba(62,143,163,.05) 55%,transparent 75%);filter:blur(10px)}
+.beam::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/64px 64px;-webkit-mask:radial-gradient(ellipse 60% 55% at 50% 30%,#000 10%,transparent 70%);mask:radial-gradient(ellipse 60% 55% at 50% 30%,#000 10%,transparent 70%);opacity:.55}
+.drift{position:absolute;color:rgba(236,236,236,.07);font:300 15px/1 ui-monospace,Consolas,monospace;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(0,-18px,0) rotate(-4deg)}}
+.mh{text-align:center;padding:64px 0 44px;border-bottom:1px solid var(--line)}
+.mh-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);border:1px solid var(--line2);border-radius:99px;padding:4px 12px}
+.mh-tag b{width:6px;height:6px;border-radius:50%;background:var(--amber)}
+.mh h1{font-weight:300;font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.025em;margin:22px auto 18px;max-width:13ch}
+.mh h1 .w{display:inline-block;animation:letter .9s var(--ease) both;animation-delay:calc(var(--i) * 90ms + 150ms)}
+@keyframes letter{from{opacity:0;transform:translateY(10px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.mh .lead{max-width:560px;margin:0 auto}
+.mh-cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:30px 0 18px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 6px 0 18px;border-radius:99px;font-weight:600;font-size:15px;line-height:1;text-decoration:none;border:1px solid transparent;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:#f2f2f2;color:#0b0c0c}
+.btn.main:hover{background:#fff}
+.btn.main i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0b0c0c;color:#f2f2f2;font-style:normal;transition:transform .35s cubic-bezier(.34,1.4,.5,1)}
+.btn.main:hover i{transform:translateX(3px)}
+.btn.ghost{padding:0 18px;border-color:var(--line2);color:var(--ink)}
+.btn.ghost:hover{border-color:rgba(255,255,255,.28)}
+.mh-facts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.mh-facts span{display:inline-flex;align-items:center;gap:7px}
+.mh-facts span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.fade{animation:fade .8s var(--ease) both;animation-delay:calc(var(--d) * 80ms)}
+@keyframes fade{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@media (max-width:620px){.mh{padding-top:40px}.drift{display:none}}
+@media (prefers-reduced-motion:reduce){.mh h1 .w,.fade,.drift{animation:none}}
+ul.plain{margin:8px 0 0;padding-left:18px;color:var(--soft)}
+ul.plain li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="beam" aria-hidden="true">
+  <span class="drift" style="left:10%;top:230px">÷ 0.375</span>
+  <span class="drift" style="left:80%;top:170px;animation-delay:-4s">193.79</span>
+  <span class="drift" style="left:16%;top:440px;animation-delay:-7s">25 + 75 = 100</span>
+  <span class="drift" style="left:76%;top:420px;animation-delay:-2s">+1.7945</span>
+  <span class="drift" style="left:47%;top:120px;animation-delay:-9s">Σ</span>
+</div>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html"><b></b>meritNAMA</a>
+    <a class="back" href="index.html">← Back</a>
+  </header>
+
+  <div class="mh">
+    <span class="mh-tag fade" style="--d:0"><b></b>Merit check · induction 22</span>
+    <h1 aria-label="Does the merit add up?"><span class="w" style="--i:0">Does</span> <span class="w" style="--i:1">the</span> <span class="w" style="--i:2">merit</span> <span class="w" style="--i:3">add</span> <span class="w" style="--i:4">up?</span></h1>
+    <p class="lead fade" style="--d:6">Check any official merit against PHF's own gazette and the notified formula. If no whole PGET score out of 200 explains it, something else has been added. Uses only two PHF documents for induction 22 (PGET, January 2027): the gazette and the first merit list.</p>
+    <div class="mh-cta fade" style="--d:8">
+      <a class="btn main" href="#check">Check a merit <i>→</i></a>
+      <a class="btn ghost" href="#findings">See what the documents show</a>
+    </div>
+    <div class="mh-facts fade" style="--d:10"><span>Only PHF's documents</span><span>No names</span><span>Independent, not official</span></div>
+  </div>
+
+  <section>
+    <span class="kind"><b></b>The formula</span>
+    <h2>What the notification says</h2>
+    <p class="muted">The notification of 21 August 2026 sets merit at 100 marks. The gazette prints the first three parts and their total, out of 25. It prints no PGET and no MDCAT.</p>
+    <div class="formula">
+      Merit = <b>degree</b> (15) + <b>house job</b> (5) + <b>positions</b> (5) + <b>PGET obtained ÷ 200 × 75</b><br>
+      Gazette total = degree + house job + positions<br>
+      So: PGET marks = merit − gazette total, and PGET obtained = PGET marks ÷ 0.375
+    </div>
+    <p class="muted">PGET is marked out of 200 in whole marks. If a merit follows the notification, <b style="color:var(--ink)">(merit − gazette total) ÷ 0.375</b> comes out as a whole number from 0 to 200. If it doesn't, no PGET score can produce that merit from the gazette, and something else has been added.</p>
+  </section>
+
+  <section id="check">
+    <span class="kind"><b></b>Check a merit</span>
+    <h2>Two ways to check</h2>
+    <div class="seg" role="tablist" aria-label="How to check">
+      <button type="button" role="tab" id="tab-id" aria-selected="true" aria-controls="by-id">By applicant ID</button>
+      <button type="button" role="tab" id="tab-manual" aria-selected="false" aria-controls="by-hand">Enter the marks</button>
+    </div>
+
+    <div class="card">
+      <form id="by-id" role="tabpanel" aria-labelledby="tab-id" autocomplete="off">
+        <div class="grid">
+          <label>Applicant ID<input id="aid" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 40897" required></label>
+          <label>PGET obtained <span class="opt">(optional, out of 200)</span><input id="aid-pget" inputmode="decimal" placeholder="if you know it"></label>
+        </div>
+        <button class="go" type="submit">Check</button>
+      </form>
+
+      <form id="by-hand" class="hidden" role="tabpanel" aria-labelledby="tab-manual" autocomplete="off">
+        <div class="grid">
+          <label>Degree <span class="opt">(out of 15)</span><input id="m-deg" inputmode="decimal" placeholder="e.g. 11.9375" required></label>
+          <label>House job <span class="opt">(out of 5)</span><input id="m-hj" inputmode="decimal" placeholder="5, 2.5 or 0" required></label>
+          <label>Positions <span class="opt">(out of 5)</span><input id="m-pos" inputmode="decimal" placeholder="e.g. 0" required></label>
+          <label>Official merit<input id="m-merit" inputmode="decimal" placeholder="from the merit list" required></label>
+          <label>PGET obtained <span class="opt">(optional, out of 200)</span><input id="m-pget" inputmode="decimal" placeholder="if you know it"></label>
+        </div>
+        <button class="go" type="submit">Calculate</button>
+      </form>
+
+      <div id="out" class="out" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="findings">
+    <span class="kind"><b></b>What the documents show</span>
+    <h2>Across the first merit list</h2>
+    <p class="muted" id="f-lead">Loading PHF's gazette and merit list…</p>
+    <div class="stats" id="f-stats"></div>
+    <div id="f-bar"></div>
+    <div class="card" id="f-likely" hidden></div>
+    <div class="card" id="f-text" hidden>
+      <h2 style="font-size:19px">What this likely means</h2>
+      <ul class="plain">
+        <li>For these candidates the official merit is <b>more than the gazette's parts plus any whole PGET score allows</b>. Some other component is likely being added to their merit, one the gazette does not show.</li>
+        <li>A few may instead be candidates whose house job or positions PHF changed after the gazette was printed. Their merit then follows the newer figures, not the printed ones.</li>
+        <li>Either way, the published gazette is not enough to rebuild these merits. That is the problem: <b>every part that makes up a merit should be published</b>, so each candidate can add up their own.</li>
+      </ul>
+      <p class="note">We have nothing against any candidate. Candidates applied under the rules they were given and did not set their own marks. This page only checks PHF's arithmetic against PHF's own notification, to make the process more transparent for everyone.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="kind"><b></b>The data</span>
+    <h2>Where the numbers come from</h2>
+    <ul class="plain">
+      <li><a href="data/officialGazette.json">officialGazette.json</a>: PHF's gazette for induction 22, as printed. Degree, house job, positions and total for <span id="d-g">every applicant</span>.</li>
+      <li><a href="data/officialMeritList.json">officialMeritList.json</a>: PHF's first merit list. Serial number, seat and merit for <span id="d-m">each selected candidate</span>.</li>
+    </ul>
+    <p class="muted">Both are copies of PHF's published PDFs, with applicant ID and marks only. Names, PMDC numbers and contact details are left out. Nothing here comes from PHF's systems or from meritNAMA's own estimates. PHF's documents are what count: if a copy here differs from them, PHF's is right.</p>
+  </section>
+
+  <footer>
+    <span>meritNAMA · independent and unofficial</span>
+    <span>Not connected to PHF</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const PGET_RATE = 75 / 200;          // merit marks per PGET mark
+  const TOL = 0.01;                    // printed figures are rounded to 4 decimals
+  const $ = (id) => document.getElementById(id);
+  const f4 = (v) => (Math.round(v * 1e4) / 1e4).toFixed(4);
+  const f2 = (v) => (Math.round(v * 100) / 100).toFixed(2);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const num = (el) => { const v = String(el.value).trim(); if (v === "") return null; const n = Number(v); return Number.isFinite(n) ? n : NaN; };
+
+  let gazette = null, merit = null;
+
+  /** The test: what PGET the official merit implies from the gazette, and whether that can be real. */
+  function assess({ degree, houseJob, positions, printedTotal, meritValue, pget }) {
+    const total = degree + houseJob + positions;
+    const pgetMarks = meritValue - total;
+    const implied = pgetMarks / PGET_RATE;
+    const whole = Math.abs(implied - Math.round(implied)) < TOL;
+    const inRange = implied >= -TOL && implied <= 200 + TOL;
+    const r = { total, printedTotal, pgetMarks, implied, whole, inRange, fits: whole && inRange };
+    if (pget != null) {
+      r.expected = total + pget * PGET_RATE;
+      r.extra = meritValue - r.expected;
+    }
+    return r;
+  }
+
+  // ── likely parameters added ──
+  const PART_MAX = 2;                  // an MDCAT weighting would be score ÷ total × 2, so 0 to 2 marks
+  const MDCAT_TOTALS = [200, 210, 1100];
+  const ROUND = 0.00021;               // four printed decimals on merit and on each gazette part
+  const fx = (v) => String(Math.round(v * 1e4) / 1e4);
+
+  /** An extra amount that is exactly an MDCAT-style score k out of T, at ÷ T × 2. Out of 1100 the steps are so fine that a match is weak evidence. */
+  function mdcatLike(x) {
+    for (const T of MDCAT_TOTALS) {
+      const k = (x * T) / 2, kr = Math.round(k);
+      if (kr > 0 && kr <= T && (Math.abs(k - kr) * 2) / T < ROUND) return { k: kr, T, strong: T < 1000 };
+    }
+    return null;
+  }
+  const wholePget = (marks) => { const p = marks / PGET_RATE, r = Math.round(p); return Math.abs(p - r) < TOL && r >= 0 && r <= 200 ? r : null; };
+
+  /** What could close the gap: a later house job or positions change, or an extra part of up to 2 marks. */
+  function likely(D, hj, pos) {
+    const changes = [];
+    for (const to of [0, 2.5, 5]) {
+      if (Math.abs(to - hj) < 1e-6) continue;
+      const p = wholePget(D - (to - hj));
+      if (p != null) changes.push({ what: `House job ${fx(hj)} → ${fx(to)}`, p });
+    }
+    for (const s of [1, 1.25, 2, 3, 3.75, 4]) for (const d of [s, -s]) {
+      const to = pos + d;
+      if (to < -1e-6 || to > 5 + 1e-6) continue;
+      const p = wholePget(D - d);
+      if (p != null) changes.push({ what: `Positions ${fx(pos)} → ${fx(to)}`, p });
+    }
+    const parts = [];
+    const lo = Math.max(0, Math.ceil((D - PART_MAX) / PGET_RATE - 1e-9)), hi = Math.min(200, Math.floor(D / PGET_RATE + 1e-9));
+    for (let p = lo; p <= hi; p++) {
+      const x = D - p * PGET_RATE;
+      if (x > ROUND && x <= PART_MAX + 1e-9) { const m = mdcatLike(x); parts.push({ p, x, m: m && m.strong ? m : null }); }
+    }
+    const kind = parts.length && !changes.length ? "part" : changes.length ? "change" : "none";
+    return { changes, parts, kind };
+  }
+
+  function renderLikely(L) {
+    const head = {
+      part: `<span class="chip">Likely added: an extra part of up to 2 marks</span>`,
+      change: `<span class="chip teal">Possibly a house job or positions change after printing</span>${L.parts.length ? `<span class="chip">or an extra part of up to 2 marks</span>` : ""}`,
+      none: `<span class="chip">More than 2 marks unexplained</span>`,
+    }[L.kind];
+    const lead = {
+      part: "No later house job or positions change gives a whole PGET score, so those are ruled out. What's left is an extra part worth between 0 and 2 marks on top of a whole PGET score. That is the size an MDCAT part would have at <b>MDCAT score ÷ MDCAT total × 2</b>. The 2027 notification has no such part.",
+      change: "A change PHF made to the house job or positions after the gazette was printed could explain this merit. So could an extra part worth up to 2 marks. The printed documents alone can't tell which.",
+      none: "Neither a later house job or positions change nor an extra part of up to 2 marks explains this merit. More than one figure may differ from the printed gazette.",
+    }[L.kind];
+    let html = `<div class="likely"><h3>Likely parameters added</h3>${head}<p>${lead}</p>`;
+    if (L.changes.length) html += `<div class="tablewrap"><table><thead><tr><th>Changed after printing</th><th>PGET this needs</th></tr></thead><tbody>${L.changes.map((c) => `<tr class="hit"><td>${esc(c.what)}</td><td>${c.p} / 200</td></tr>`).join("")}</tbody></table></div>`;
+    if (L.parts.length) {
+      html += `<div class="tablewrap" style="margin-top:${L.changes.length ? 12 : 0}px"><table><thead><tr><th>If PGET was</th><th>Extra part added</th><th>As an MDCAT part (÷ total × 2)</th></tr></thead><tbody>${L.parts.map((o) => `<tr class="${o.m ? "hit" : ""}"><td>${o.p} / 200</td><td>+${f4(o.x)}</td><td>${o.m ? `MDCAT ${o.m.k} / ${o.m.T}` : "—"}</td></tr>`).join("")}</tbody></table></div>`;
+      html += `<p class="muted" style="margin:10px 0 0;font-size:13px">Each row is one possibility. A marked row is one where the extra part is an exact MDCAT score out of 200 or 210, as an MDCAT part would be; a chance match happens about 1 time in 12. Enter the candidate's PGET above to narrow it to one row.</p>`;
+    }
+    return html + "</div>";
+  }
+
+  /** Plain words for a leftover the candidate's own PGET reveals. */
+  function readExtra(x) {
+    const a = Math.abs(x);
+    if (a < 0.0005) return "Nothing extra: gazette total plus this PGET gives the official merit exactly.";
+    const near = (v) => Math.abs(a - v) < 0.0005;
+    if (near(2.5) || near(5)) return "That is the size of a house job step (2.5 or 5). The house job may have been changed after the gazette was printed.";
+    if ([1, 1.25, 2, 3, 3.75, 4].some(near)) return "That is the size of a positions step. Positions may have been changed after the gazette was printed.";
+    if (x > 0 && x <= PART_MAX) {
+      const m = mdcatLike(x);
+      return m
+        ? (m.strong ? `A small amount that matches none of the notified parts. It is exactly an MDCAT part of ${m.k} / ${m.T} at ÷ total × 2. Likely an MDCAT part has been added to the merit.` : `A small amount that matches none of the notified parts. It fits an MDCAT part of ${m.k} / ${m.T} at ÷ total × 2. Likely some other component, possibly MDCAT, has been added to the merit.`)
+        : "A small amount that matches none of the notified parts. Likely some other component has been added to the merit.";
+    }
+    return x > 0 ? "More than the notified parts explain. Likely some other component, or a changed gazette figure." : "Less than the notified parts give. Check the figures you entered.";
+  }
+
+  function render(r, ctx) {
+    const rows = [];
+    if (ctx.found) rows.push(`<div class="facts">
+      <div class="fact"><span>Gazette</span><b>#${esc(ctx.gz.no)}</b><small>${esc(ctx.gz.status || "")} ${esc(ctx.gz.faculty || "")}</small></div>
+      ${ctx.ml ? `<div class="fact"><span>Merit list</span><b>Sr. ${esc(ctx.ml.sr)}</b><small>${esc(ctx.ml.speciality)} · ${esc(ctx.ml.quota)}</small></div>` : `<div class="fact"><span>Merit list</span><b>Not selected</b><small>Not in the first merit list</small></div>`}
+      ${ctx.ml ? `<div class="fact"><span>Seat</span><b style="font-size:15px;line-height:1.35">${esc(ctx.ml.hospital)}</b></div>` : ""}
+    </div>`);
+    const step = (k, v) => `<li><span>${k}</span><b>${v}</b></li>`;
+    const list = [
+      step("Degree + house job + positions", `${f4(ctx.d)} + ${f4(ctx.h)} + ${f4(ctx.p)}`),
+      step("Gazette total (calculated)", f4(r.total)),
+    ];
+    if (r.printedTotal != null) list.push(step("Gazette total (as printed)", f4(r.printedTotal) + (Math.abs(r.printedTotal - r.total) > 2e-4 ? " ⚠ differs" : " ✓")));
+    list.push(step("Official merit", f4(ctx.m)));
+    list.push(step("PGET marks in the merit (merit − gazette total)", f4(r.pgetMarks)));
+    list.push(step("PGET obtained this implies (÷ 0.375)", `${f2(r.implied)} / 200`));
+    rows.push(`<ul class="steps">${list.join("")}</ul>`);
+
+    if (r.fits) {
+      const p = Math.round(r.implied);
+      rows.push(`<div class="verdict ok"><h3>Follows the notified formula</h3><p>The merit is the gazette total plus a PGET of <b>${p} / 200</b> (${f2(p / 2)}%). Nothing else needed.</p></div>`);
+    } else if (!r.inRange && r.implied > 200) {
+      rows.push(`<div class="verdict off"><h3>Does not follow the notified formula</h3><p>The merit would need a PGET of ${f2(r.implied)} out of 200, which is impossible. Likely some other component is added to this merit, or a gazette figure was changed after printing.</p></div>`);
+    } else if (r.implied < -TOL) {
+      rows.push(`<div class="verdict err"><h3>The merit is below the gazette total</h3><p>Check the figures: the official merit can't be smaller than degree + house job + positions.</p></div>`);
+    } else {
+      rows.push(`<div class="verdict off"><h3>Does not follow the notified formula</h3><p>${f2(r.implied)} is not a whole number, so <b>no PGET score out of 200</b> gives this merit from the gazette. Likely some other component is added to this merit, one the gazette doesn't show, or a gazette figure was changed after printing.</p></div>`);
+    }
+    if (!r.fits && r.extra == null && r.implied > -TOL) rows.push(renderLikely(likely(r.pgetMarks, ctx.h, ctx.p)));
+    if (r.extra != null) {
+      rows.push(`<ul class="steps">${step("With your PGET: gazette total + PGET × 0.375", f4(r.expected))}${step("Official merit minus that", (r.extra >= 0 ? "+" : "") + f4(r.extra))}</ul>`);
+      rows.push(`<p class="muted" style="margin:0">${esc(readExtra(r.extra))}</p>`);
+    }
+    $("out").innerHTML = rows.join("");
+  }
+
+  const show = (cls, h, p) => { $("out").innerHTML = `<div class="verdict ${cls}"><h3>${h}</h3><p>${p}</p></div>`; };
+
+  // ── tabs ──
+  const tabs = [["tab-id", "by-id"], ["tab-manual", "by-hand"]];
+  for (const [t, panel] of tabs) $(t).addEventListener("click", () => {
+    for (const [t2, p2] of tabs) { $(t2).setAttribute("aria-selected", String(t2 === t)); $(p2).classList.toggle("hidden", p2 !== panel); }
+    $("out").innerHTML = "";
+  });
+
+  // ── by applicant ID ──
+  $("by-id").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!gazette) return show("err", "Still loading", "PHF's documents are still loading. Try again in a moment.");
+    const id = Number(String($("aid").value).trim());
+    const pget = num($("aid-pget"));
+    if (Number.isNaN(pget) || (pget != null && (pget < 0 || pget > 200))) return show("err", "Check the PGET", "Enter the PGET obtained out of 200, or leave it empty.");
+    const gz = gazette.get(id);
+    if (!gz) return show("err", "Not in the gazette", "No applicant with that ID is in PHF's printed gazette for induction 22.");
+    const ml = merit.get(id) || null;
+    if (!ml) {
+      return show("off", "Not in the first merit list", `Gazette #${esc(gz.no)}: degree ${f4(gz.degree)}, house job ${f4(gz.houseJob)}, positions ${f4(gz.positions)}, total ${f4(gz.total)}. There is no official merit to check. To check a merit from elsewhere, use <b>Enter the marks</b>.`);
+    }
+    const r = assess({ degree: gz.degree, houseJob: gz.houseJob, positions: gz.positions, printedTotal: gz.total, meritValue: ml.merit, pget });
+    render(r, { found: true, gz, ml, d: gz.degree, h: gz.houseJob, p: gz.positions, m: ml.merit });
+  });
+
+  // ── by hand ──
+  $("by-hand").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = num($("m-deg")), h = num($("m-hj")), p = num($("m-pos")), m = num($("m-merit")), pget = num($("m-pget"));
+    if ([d, h, p, m].some((v) => v == null || Number.isNaN(v))) return show("err", "Fill in the marks", "Enter degree, house job, positions and the official merit as numbers.");
+    if (d < 0 || d > 15 || h < 0 || h > 5 || p < 0 || p > 5 || m < 0 || m > 102) return show("err", "Check the marks", "Degree is out of 15, house job and positions out of 5 each, and the merit out of 100.");
+    if (Number.isNaN(pget) || (pget != null && (pget < 0 || pget > 200))) return show("err", "Check the PGET", "Enter the PGET obtained out of 200, or leave it empty.");
+    render(assess({ degree: d, houseJob: h, positions: p, printedTotal: null, meritValue: m, pget }), { found: false, d, h, p, m });
+  });
+
+  // ── load the documents, then the findings ──
+  const rowsOf = (j) => j.data.map((r) => Object.fromEntries(j.columns.map((c, i) => [c, r[i]])));
+  Promise.all(["data/officialGazette.json", "data/officialMeritList.json"].map((u) => fetch(u, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(u); return r.json(); })))
+    .then(([g, ml]) => {
+      const gRows = rowsOf(g), mRows = rowsOf(ml);
+      gazette = new Map(gRows.map((x) => [x.id, x]));
+      merit = new Map(mRows.map((x) => [x.id, x]));
+      $("d-g").textContent = `all ${gRows.length.toLocaleString("en-US")} applicants`;
+      $("d-m").textContent = `all ${mRows.length.toLocaleString("en-US")} selected candidates`;
+
+      let fits = 0, frac = 0, over = 0, both = 0;
+      const lk = { part: 0, change: 0, none: 0 };
+      for (const x of mRows) {
+        const gz = gazette.get(x.id);
+        if (!gz) continue;
+        both++;
+        const r = assess({ degree: gz.degree, houseJob: gz.houseJob, positions: gz.positions, printedTotal: gz.total, meritValue: x.merit });
+        if (r.fits) { fits++; continue; }
+        if (r.implied > 200 + TOL) over++; else frac++;
+        const L = likely(r.pgetMarks, gz.houseJob, gz.positions);
+        lk[L.kind]++;
+      }
+      const off = frac + over;
+      $("f-lead").innerHTML = `We ran the test on every candidate in PHF's first merit list, using only the printed gazette and the printed merit. ${both.toLocaleString("en-US")} of ${mRows.length.toLocaleString("en-US")} are in both documents.`;
+      $("f-stats").innerHTML = `
+        <div class="stat"><b>${fits}</b><span>follow the notified formula: a whole PGET score out of 200 explains the merit</span></div>
+        <div class="stat"><b style="color:var(--amber)">${off}</b><span>do not: no whole PGET score out of 200 gives their merit from the gazette${over ? ` (${over} would need more than 200)` : ""}</span></div>
+        <div class="stat"><b>${f2((off / both) * 100)}%</b><span>of the selected candidates</span></div>`;
+      $("f-bar").innerHTML = `<div class="bar" role="img" aria-label="${fits} follow, ${off} do not"><i style="flex:${fits};background:var(--teal)"></i><i style="flex:${off};background:var(--amber)"></i></div>
+        <div class="legend"><span><i style="background:var(--teal)"></i>Follows the notified formula</span><span><i style="background:var(--amber)"></i>Does not</span></div>`;
+      $("f-likely").innerHTML = `<h2 style="font-size:19px">Likely parameters added</h2>
+        <p class="muted" style="margin:4px 0 0">For each of the ${off} merits that don't follow, we tried what could close the gap: a house job or positions change after the gazette was printed, or an extra part of up to 2 marks, the size of an MDCAT part at ÷ total × 2.</p>
+        <div class="stats">
+          <div class="stat"><b style="color:var(--amber)">${lk.part}</b><span>only an extra part of up to 2 marks explains: no house job or positions change gives a whole PGET</span></div>
+          <div class="stat"><b style="color:var(--teal2)">${lk.change}</b><span>could be a house job or positions change made after the gazette was printed</span></div>
+          <div class="stat"><b>${lk.none}</b><span>neither explains: more than one figure likely differs</span></div>
+        </div>
+        <div class="bar" role="img" aria-label="${lk.part} extra part, ${lk.change} later change, ${lk.none} neither"><i style="flex:${lk.part};background:var(--amber)"></i><i style="flex:${lk.change};background:var(--teal2)"></i><i style="flex:${lk.none};background:var(--muted)"></i></div>
+        <div class="legend"><span><i style="background:var(--amber)"></i>Extra part, up to 2 marks</span><span><i style="background:var(--teal2)"></i>Later house job or positions change</span><span><i style="background:var(--muted)"></i>Neither</span></div>`;
+      $("f-likely").hidden = false;
+      $("f-text").hidden = false;
+    })
+    .catch(() => { $("f-lead").textContent = "PHF's documents could not be loaded. Reload the page to try again."; });
+})();
+</script>
+</body>
+</html>
