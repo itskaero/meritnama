@@ -154,6 +154,14 @@ h3{font-weight:500;font-size:17px;margin:14px 0 6px}
 .ways label:has(:checked){border-color:var(--teal2);background:rgba(140,197,210,.08)}
 .ways strong{display:block;font-size:14px;font-weight:600;color:var(--ink)}
 .ways small{color:var(--muted);font-size:12.5px}
+.ways label:has(:disabled){opacity:.5;cursor:not-allowed}
+/* private app paused: one notice across the top */
+.paused{position:relative;z-index:3;background:linear-gradient(90deg,rgba(216,181,106,.16),rgba(216,181,106,.08));border-bottom:1px solid rgba(216,181,106,.45)}
+.paused .wrap{display:flex;gap:14px;align-items:flex-start;padding-top:14px;padding-bottom:14px}
+.paused .ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(216,181,106,.2);color:var(--amber);font-weight:700}
+.paused b{display:block;color:var(--amber);font-size:16px}
+.paused p{margin:2px 0 0;color:var(--soft);font-size:14.5px;line-height:1.55}
+.paused a{color:var(--teal2);font-weight:600}
 .dl-note{margin:0 0 18px;max-width:60ch}
 form{display:grid;gap:16px}
 label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
@@ -251,6 +259,16 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
 </style>
 </head>
 <body>
+<div class="paused" role="status">
+  <div class="wrap">
+    <span class="ic" aria-hidden="true">!</span>
+    <div>
+      <b>The private app is paused</b>
+      <p>Its join keys aren't working right now, so the app shows "wrong key". Please use the website instead, in any browser: <a href="https://meritnama.online">meritnama.online</a>.</p>
+      <p>Already approved for the app? Sign in there with your email and PIN. Still waiting for the app? No need to ask again: we are moving waiting requests to the website.</p>
+    </div>
+  </div>
+</div>
 <div class="beam" aria-hidden="true">
   <span class="drift" style="left:12%;top:220px">71.42</span>
   <span class="drift" style="left:80%;top:180px;animation-delay:-4s">R2</span>
@@ -420,30 +438,14 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
     <div class="steps" id="steps">
       <div class="step rv" style="--d:1"><span class="n"></span><small>Step 1</small><h3>You ask</h3><p>Send your email and applicant ID below. It goes straight to the team.</p></div>
       <div class="step rv" style="--d:2"><span class="n"></span><small>Step 2</small><h3>A person checks</h3><p>Each request is checked by hand against PHF's published lists.</p></div>
-      <div class="step rv" style="--d:3"><span class="n"></span><small>Step 3</small><h3>One email</h3><p>If approved, you get an email with how to get in.</p><p class="muted" style="margin-top:12px">The app is the private way in — there's a <a style="color:var(--teal2);text-decoration:underline" href="#get">download below</a>.</p></div>
+      <div class="step rv" style="--d:3"><span class="n"></span><small>Step 3</small><h3>One email</h3><p>If approved, you get an email with how to get in.</p><p class="muted" style="margin-top:12px">For now that's the website: the private app is paused.</p></div>
     </div>
   </section>
 
   <section id="get" aria-labelledby="geth">
     <p class="kicker rv">The apps</p>
-    <h2 id="geth" class="rv" style="--d:1">Get the app</h2>
-    <p class="muted rv dl-note" style="--d:1">The app is the private way in. You still sign in with the approved join key from your email — the download by itself does not let you in.</p>
-    <div class="two">
-      <div class="card rv" style="--d:1">
-        <span class="kind"><b></b>Android</span>
-        <h3 style="margin:.45em 0 .15em">Phone app</h3>
-        <p class="muted" style="margin:0 0 16px">Android 8 and up · 29 MB</p>
-        <a class="btn main" href="https://github.com/itskaero/meritnama/raw/app/meritnama.apk">Download .apk <i>↓</i></a>
-        <p class="muted" style="font-size:13px;margin:14px 0 0">Android may warn before it installs. <a style="color:var(--teal2);text-decoration:underline" href="install.html#android">How to install it safely</a>.</p>
-      </div>
-      <div class="card rv" style="--d:2">
-        <span class="kind"><b></b>Windows</span>
-        <h3 style="margin:.45em 0 .15em">Computer app</h3>
-        <p class="muted" style="margin:0 0 16px">Windows 10 and up · 58 MB</p>
-        <a class="btn main" href="https://github.com/itskaero/meritnama/raw/app/meritnama.exe">Download .exe <i>↓</i></a>
-        <p class="muted" style="font-size:13px;margin:14px 0 0">Windows may warn before it opens. <a style="color:var(--teal2);text-decoration:underline" href="install.html#windows">How to open it safely</a>.</p>
-      </div>
-    </div>
+    <h2 id="geth" class="rv" style="--d:1">The app is paused</h2>
+    <p class="muted rv dl-note" style="--d:1">Its join keys aren't working right now, so the downloads are off. Use the website, <a style="color:var(--teal2);text-decoration:underline" href="https://meritnama.online">meritnama.online</a>, in any browser. If the app already works for you, you can keep using it.</p>
   </section>
 
   <section aria-labelledby="see">
@@ -487,8 +489,8 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
         <fieldset style="border:0;padding:0;margin:0;min-width:0">
           <legend class="muted" style="font-size:13px;margin:0 0 6px;padding:0">How would you like in?</legend>
           <div class="ways">
-            <label><input type="radio" name="way" value="app" checked><strong>Private app</strong><small>Android or Windows</small></label>
-            <label><input type="radio" name="way" value="web"><strong>Open website</strong><small>Any browser</small></label>
+            <label><input type="radio" name="way" value="web" checked><strong>Open website</strong><small>Any browser</small></label>
+            <label><input type="radio" name="way" value="app" disabled><strong>Private app</strong><small>Paused for now</small></label>
           </div>
         </fieldset>
         <div id="human"></div>
