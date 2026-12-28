@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="door-closed">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -155,6 +155,19 @@ h3{font-weight:500;font-size:17px;margin:14px 0 6px}
 .ways strong{display:block;font-size:14px;font-weight:600;color:var(--ink)}
 .ways small{color:var(--muted);font-size:12.5px}
 .ways label:has(:disabled){opacity:.5;cursor:not-allowed}
+/* members-only door: while meritnama.online's paywall is on (or it can't be reached), joining moves there */
+.door-closed [data-open-only]{display:none!important}
+html:not(.door-closed) [data-closed-only]{display:none!important}
+.stopped{position:relative;z-index:3;background:linear-gradient(90deg,rgba(140,197,210,.16),rgba(140,197,210,.06));border-bottom:1px solid rgba(140,197,210,.4)}
+.stopped .wrap{display:flex;gap:14px;align-items:flex-start;padding-top:14px;padding-bottom:14px}
+.stopped .ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(140,197,210,.18);color:var(--teal2);font-weight:700}
+.stopped b{display:block;color:var(--teal2);font-size:16px}
+.stopped p{margin:2px 0 0;color:var(--soft);font-size:14.5px;line-height:1.55}
+.stopped a{color:var(--teal2);font-weight:600}
+.door{position:relative;z-index:2;margin:28px 0 8px;padding:26px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(180deg,rgba(62,143,163,.10),rgba(17,19,18,.9))}
+.door h2{margin:6px 0 8px;font-size:clamp(24px,4vw,32px);line-height:1.15}
+.door p{margin:0 0 6px;color:var(--soft);max-width:60ch}
+.door .cta{margin-top:16px;justify-content:flex-start}
 /* private app paused: one notice across the top */
 .paused{position:relative;z-index:3;background:linear-gradient(90deg,rgba(216,181,106,.16),rgba(216,181,106,.08));border-bottom:1px solid rgba(216,181,106,.45)}
 .paused .wrap{display:flex;gap:14px;align-items:flex-start;padding-top:14px;padding-bottom:14px}
@@ -259,7 +272,18 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
 </style>
 </head>
 <body>
-<div class="paused" role="status">
+<div class="stopped" role="status" data-closed-only>
+  <div class="wrap">
+    <span class="ic" aria-hidden="true">i</span>
+    <div>
+      <b>Public access has stopped</b>
+      <p data-say="open">meritNAMA is now for members only. Joining, paying and renewing happen on <a href="https://meritnama.online/sign-in?tab=join">meritnama.online</a>.</p>
+      <p data-say="renew" hidden>New requests are closed for now. If your access ended, you can still renew on <a href="https://meritnama.online/sign-in?tab=join">meritnama.online</a>.</p>
+      <p data-say="shut" hidden>New requests are closed for now. Members sign in on <a href="https://meritnama.online/sign-in">meritnama.online</a>.</p>
+    </div>
+  </div>
+</div>
+<div class="paused" role="status" data-open-only>
   <div class="wrap">
     <span class="ic" aria-hidden="true">!</span>
     <div>
@@ -286,8 +310,22 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
     <span class="grow"></span>
     <a class="navlink" href="merit.html">Merit check</a>
     <button type="button" class="status" id="pill" aria-haspopup="dialog" aria-label="Site status"><span class="pp" data-svc="private" data-state="checking"><span class="pulse"></span>Private</span><span class="pp" data-svc="public" data-state="checking"><span class="pulse"></span>Public</span></button>
-    <a class="btn main" href="#ask">Ask to join <i>→</i></a>
+    <a class="btn main" href="#ask" data-open-only>Ask to join <i>→</i></a>
+    <a class="btn main" href="https://meritnama.online/sign-in?tab=join" data-closed-only data-join>Join or renew <i>→</i></a>
   </header>
+
+  <section class="door" id="door" aria-labelledby="doorh" data-closed-only>
+    <span class="tag"><b></b>Members only</span>
+    <h2 id="doorh">Public access has stopped</h2>
+    <p data-say="open">To join or renew, go to meritnama.online: choose a plan, pay by wallet or bank, and you are in once the payment is checked.</p>
+    <p data-say="renew" hidden>New requests are closed for now. If you had access before, you can renew it on meritnama.online with the same email.</p>
+    <p data-say="shut" hidden>New requests are closed for now. Members can still sign in.</p>
+    <p class="muted">The merit check on this page stays open to everyone.</p>
+    <div class="cta">
+      <a class="btn main" href="https://meritnama.online/sign-in?tab=join" data-join>Join or renew on meritnama.online <i>→</i></a>
+      <a class="btn ghost" href="https://meritnama.online/sign-in">I'm already a member: sign in</a>
+    </div>
+  </section>
 
   <section class="vsec" aria-labelledby="vh">
     <span class="tag"><b></b>Merit check · induction 22</span>
@@ -310,9 +348,13 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
       <span class="tag"><b></b>Members only · by request</span>
       <h1 aria-label="Your merit record, in one place"><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">merit</span> <span class="w" style="--i:2">record,</span> <span class="w" style="--i:3">in</span> <span class="w" style="--i:4">one</span> <span class="w" style="--i:5">place</span></h1>
       <p class="lead rv" style="--d:6">A small, independent space for doctors applying for postgraduate training. It reads PHF's published lists, shows you your own record, and gives a rough estimate for the next list.</p>
-      <div class="cta rv" style="--d:8">
+      <div class="cta rv" style="--d:8" data-open-only>
         <a class="btn main" href="#ask">Ask to join <i>→</i></a>
         <a class="btn ghost" href="#how">How joining works</a>
+      </div>
+      <div class="cta rv" style="--d:8" data-closed-only>
+        <a class="btn main" href="https://meritnama.online/sign-in?tab=join" data-join>Join or renew <i>→</i></a>
+        <a class="btn ghost" href="https://meritnama.online/sign-in">Sign in</a>
       </div>
       <div class="facts rv" style="--d:10"><span>Independent</span><span>Not official</span><span>Estimates can be wrong</span></div>
     </div>
@@ -432,7 +474,7 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
 </script>
 
 <div class="wrap">
-  <section id="how" aria-labelledby="howh">
+  <section id="how" aria-labelledby="howh" data-open-only>
     <p class="kicker rv">How joining works</p>
     <h2 id="howh" class="rv" style="--d:1">Three steps, one person in the loop</h2>
     <div class="steps" id="steps">
@@ -442,7 +484,7 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
     </div>
   </section>
 
-  <section id="get" aria-labelledby="geth">
+  <section id="get" aria-labelledby="geth" data-open-only>
     <p class="kicker rv">The apps</p>
     <h2 id="geth" class="rv" style="--d:1">The app is paused</h2>
     <p class="muted rv dl-note" style="--d:1">Its join keys aren't working right now, so the downloads are off. Use the website, <a style="color:var(--teal2);text-decoration:underline" href="https://meritnama.online">meritnama.online</a>, in any browser. If the app already works for you, you can keep using it.</p>
@@ -467,7 +509,7 @@ footer{position:relative;z-index:1;padding:34px 0 48px;font-size:13px;color:var(
     </div>
   </section>
 
-  <section id="ask" aria-labelledby="askh">
+  <section id="ask" aria-labelledby="askh" data-open-only>
     <div class="two">
       <div class="rv">
         <p class="kicker">Ask to join</p>
@@ -729,6 +771,25 @@ function fill() {
   stepEls.forEach((el, i) => el.classList.toggle("on", p >= i / stepEls.length + 0.02));
 }
 addEventListener("scroll", fill, { passive: true }); fill();
+</script>
+<script>
+// Members-only door: meritnama.online says whether its paywall is on. On, or no answer: joining
+// moves there (the page starts that way). Off: the request form below, as before.
+(function(){
+  var root=document.documentElement;
+  function say(k){document.querySelectorAll('[data-say]').forEach(function(p){p.hidden=p.getAttribute('data-say')!==k});}
+  fetch('https://meritnama.online/api/public/door',{mode:'cors',cache:'no-store',signal:AbortSignal.timeout(7000)})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(!d) return;
+      if(d.paywall===false){root.classList.remove('door-closed');return;}
+      if(d.requestsOpen===false){
+        say(d.renewalsOpen===false?'shut':'renew');
+        if(d.renewalsOpen===false) document.querySelectorAll('[data-join]').forEach(function(a){a.href='https://meritnama.online/sign-in';a.firstChild.nodeValue=a.closest('.door')?'Sign in on meritnama.online ':'Sign in ';});
+      }
+    })
+    .catch(function(){});
+})();
 </script>
 </body>
 </html>
